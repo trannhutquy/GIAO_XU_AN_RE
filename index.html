@@ -559,66 +559,12 @@
 
     /* MÀN HÌNH ĐĂNG NHẬP */
     /* P6.1: nền đỏ Xứ Đoàn cố định — bỏ gradient đỏ→xanh (mẫu số, lệch nhận diện).
-       Không dùng var(--xd-accent): tuỳ biến màu nhấn chỉ áp dụng cho laptop. */
-    #login-screen { display: flex; justify-content: center; align-items: center; height: 100vh; background: #d32f2f; }
-    .login-box { 
-      background: white; 
-      padding: 40px; 
-      border-radius: var(--xd-radius-lg); 
-      box-shadow: 0 12px 32px rgba(0,0,0,0.10); 
-      border: 1px solid rgba(0,0,0,0.06);
-      width: 92%; 
-      max-width: 680px; 
-      display: flex;
-      align-items: stretch;
-      gap: 28px;
-      text-align: center;
-      animation: modalContentPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-    /* CỘT TRÁI: LOGO + Ô TÊN XỨ ĐOÀN */
-    .login-left-col {
-      flex: 0 0 190px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-    .logo-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #d32f2f; box-shadow: 0 6px 15px rgba(0,0,0,0.1); background: white; margin-bottom:0; }
+       Không dùng var(--xd-accent): tuỳ biến màu nhấn chỉ áp dụng cho laptop.
+       Phase 1: layout/typography đã chuyển sang utility tw-* trong HTML;
+       ở đây chỉ giữ animation + trạng thái tương tác/dark mode. */
+    .login-box { animation: modalContentPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
     .logo-img:hover { transform: scale(1.08) rotate(4deg); }
-    .login-org-name-box {
-      width: 100%;
-      box-sizing: border-box;
-      border: 1.5px solid #e8e9ec;
-      border-radius: var(--xd-radius-md);
-      padding: 10px 12px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #2c3e50;
-      line-height: 1.45;
-    }
-    .login-org-name-box small { display:block; font-weight:400; color:var(--xd-muted); font-size: 11px; margin-top: 2px; }
-    /* CỘT PHẢI: KHUNG THÔNG TIN ĐĂNG NHẬP */
-    .login-right-col {
-      flex: 1 1 auto;
-      min-width: 0;
-      border: 1.5px solid #e8e9ec;
-      border-radius: var(--xd-radius-lg);
-      padding: 28px 26px;
-      box-sizing: border-box;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .login-right-title { color: #d32f2f; margin: 0 0 4px 0; font-size: 17px; letter-spacing: 0.3px; }
     body.dark-mode .login-org-name-box, body.dark-mode .login-right-col { border-color: rgba(255,255,255,0.08); }
-    @media (max-width: 620px) {
-      .login-box { flex-direction: column; padding: 32px 22px; gap: 20px; width: 90%; }
-      .login-left-col { flex: none; }
-      .login-right-col { padding: 22px 18px; }
-    }
     
     input, textarea { 
       width: 100%; 
@@ -1819,37 +1765,16 @@
         width: 100%; box-sizing: border-box; background: transparent;
         animation: desktopTopbarIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
-      .desktop-settings-btn {
-        background: white; border: 1px solid rgba(0,0,0,0.08); color: #2c3e50;
-        font-weight: bold; font-size: 13px; padding: 11px 16px; border-radius: var(--xd-radius-md);
-        cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-        width: 100%; box-sizing: border-box;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-      }
       .desktop-settings-btn:hover { color: #d32f2f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
       .desktop-settings-btn:active { transform: translateY(0) scale(0.97); }
       .desktop-settings-btn i { transition: transform 0.35s ease; }
       .desktop-settings-btn:hover i { transform: rotate(75deg); }
 
       /* ===== CHỈ BÁO MẠNG NHỎ KẾ BÊN NÚT CÀI ĐẶT (laptop) ===== */
-      #desktop-settings-row { display: flex; align-items: center; gap: 8px; }
       #desktop-settings-row .desktop-settings-btn { flex: 1; min-width: 0; width: auto; }
       #xd-net-desktop { color: #5d6775; }
       body.dark-mode #xd-net-desktop { color: #b9bdc7; }
-      .desktop-title-bar {
-        background: #d32f2f; color: white; font-weight: bold; font-size: 14.5px;
-        letter-spacing: 0.3px; line-height: 1.3; padding: 16px; border-radius: var(--xd-radius-md);
-        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
-        box-shadow: 0 6px 18px rgba(211,47,47,0.25);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
       .desktop-title-bar:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(211,47,47,0.32); }
-      .desktop-org-avatar {
-        width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
-        border: 2px solid rgba(255,255,255,0.8); cursor: pointer;
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
       .desktop-org-avatar:hover { transform: scale(1.12) rotate(-4deg); }
 
       /* ---- Lưới Dashboard chính: Ảnh/QR, Mục Vắng, Lịch trực, CTTT ----
@@ -1923,12 +1848,6 @@
         width: 100%; box-sizing: border-box;
       }
       .desktop-footerbar-btn {
-        background: white; border: 1px solid rgba(0,0,0,0.08);
-        color: #2c3e50; font-weight: bold; font-size: 13px; padding: 12px 14px; border-radius: var(--xd-radius-md);
-        cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 10px;
-        width: 100%; box-sizing: border-box;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
         animation: desktopFooterBtnIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       .desktop-footerbar-btn i { width: 16px; text-align: center; }
@@ -1948,23 +1867,6 @@
       #desktop-quicktools {
         display: flex; flex-direction: column; gap: 8px;
         width: 100%; box-sizing: border-box;
-      }
-      .desktop-quicktools-title {
-        display: flex; align-items: center; gap: 7px;
-        /* 11px: nhãn tiện ích laptop, đã đo không tràn. */
-        font-size: 11px; font-weight: 800; letter-spacing: .7px; color: var(--xd-muted);
-        padding: 0 2px;
-      }
-      .desktop-quicktools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-      .desktop-tool-btn {
-        background: rgba(255,255,255,.9); border: 1px solid rgba(0,0,0,.08);
-        color: #2c3e50; border-radius: var(--xd-radius-sm); cursor: pointer;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 5px; padding: 9px 4px; min-height: 56px; box-sizing: border-box;
-        font-size: 11.5px; font-weight: 700; line-height: 1.2; text-align: center;
-        font-family: inherit;
-        box-shadow: 0 3px 10px rgba(0,0,0,.04);
-        transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
       }
       .desktop-tool-btn i { font-size: 15px; color: #d32f2f; transition: color .18s ease; }
       .desktop-tool-btn:hover {
@@ -3180,18 +3082,18 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
   </div>
 
   <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="processAvatarChange()">
-  <div id="login-screen">
-    <div class="login-box">
-      <div class="login-left-col">
-        <img src="icons/icon-512.png" class="logo-img">
-        <div class="login-org-name-box">
+  <div id="login-screen" class="tw-flex tw-justify-center tw-items-center tw-h-screen tw-bg-[#d32f2f]">
+    <div class="login-box tw-flex tw-flex-row tw-items-stretch tw-gap-7 tw-w-[92%] tw-max-w-[680px] tw-box-content tw-bg-white tw-p-10 tw-rounded-[var(--xd-radius-lg)] tw-border tw-border-solid tw-border-[rgba(0,0,0,0.06)] tw-shadow-[0_12px_32px_rgba(0,0,0,0.10)] tw-text-center max-[620px]:tw-flex-col max-[620px]:tw-p-[32px_22px] max-[620px]:tw-gap-5 max-[620px]:tw-w-[90%]">
+      <div class="login-left-col tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-3.5 tw-flex-[0_0_190px] max-[620px]:tw-flex-none">
+        <img src="icons/icon-512.png" class="logo-img tw-w-[110px] tw-h-[110px] tw-rounded-full tw-object-cover tw-border-[3px] tw-border-solid tw-border-[#d32f2f] tw-shadow-[0_6px_15px_rgba(0,0,0,0.1)] tw-bg-white tw-mb-0">
+        <div class="login-org-name-box tw-w-full tw-box-border tw-border-[1.5px] tw-border-solid tw-border-[#e8e9ec] tw-rounded-[var(--xd-radius-md)] tw-px-3 tw-py-2.5 tw-text-center tw-text-[12.5px] tw-font-bold tw-text-[#2c3e50] tw-leading-[1.45]">
           XỨ ĐOÀN THÁNH ANRÊ
-          <small>Thiếu Nhi Thánh Thể Việt Nam</small>
+          <small class="tw-block tw-font-normal tw-text-[var(--xd-muted)] tw-text-[11px] tw-mt-0.5">Thiếu Nhi Thánh Thể Việt Nam</small>
         </div>
       </div>
-      <div class="login-right-col">
-        <h2 class="login-right-title">Đăng nhập</h2>
-        <p id="login-subtitle" style="font-size: 13px; color: #666; margin: 0 0 14px 0;">Hệ thống Huynh Trưởng</p>
+      <div class="login-right-col tw-flex tw-flex-col tw-justify-center tw-flex-auto tw-min-w-0 tw-box-border tw-border-[1.5px] tw-border-solid tw-border-[#e8e9ec] tw-rounded-[var(--xd-radius-lg)] tw-px-[26px] tw-py-[28px] tw-text-center max-[620px]:tw-px-[18px] max-[620px]:tw-py-[22px]">
+        <h2 class="login-right-title tw-text-[#d32f2f] tw-m-0 tw-mb-1 tw-text-[17px] tw-font-bold tw-tracking-[0.3px]">Đăng nhập</h2>
+        <p id="login-subtitle" class="tw-m-0 tw-mb-3.5 tw-text-[13px] tw-text-[#666]">Hệ thống Huynh Trưởng</p>
         <div class="tw-flex tw-gap-2 tw-mb-3.5">
           <div id="login-tab-ht" class="kt-tab-btn kt-tab-active tw-flex-1 tw-p-2.5 tw-text-center tw-rounded-xd tw-cursor-pointer tw-font-bold tw-text-[12.5px]" onclick="setLoginMode('ht')">Huynh Trưởng</div>
           <div id="login-tab-glv" class="kt-tab-btn tw-flex-1 tw-p-2.5 tw-text-center tw-rounded-xd tw-cursor-pointer tw-font-bold tw-text-[12.5px]" onclick="setLoginMode('glv')">Giáo Lý Viên</div>
@@ -3199,8 +3101,8 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
         <input type="text" id="user" placeholder="Mã Huynh Trưởng">
         <input type="password" id="pass" placeholder="Mật khẩu">
         <button class="btn-action" onclick="handleLoginSubmit()">ĐĂNG NHẬP</button>
-        <p id="login-forgot-wrap" style="margin: 12px 0 0 0;"><a href="javascript:void(0)" onclick="openForgotPasswordModal()" style="color:#d32f2f; font-size:13px; font-weight:bold; text-decoration:underline;">Quên mật khẩu?</a></p>
-        <p id="error" style="color: red; font-size: 13px; margin-top: 10px; font-weight: bold;"></p>
+        <p id="login-forgot-wrap" class="tw-mt-3 tw-mb-0"><a href="javascript:void(0)" onclick="openForgotPasswordModal()" class="tw-text-[13px] tw-font-bold tw-text-[#d32f2f] tw-underline">Quên mật khẩu?</a></p>
+        <p id="error" class="tw-mt-2.5 tw-mb-[13px] tw-text-[13px] tw-font-bold tw-text-[#ff0000]"></p>
       </div>
     </div>
   </div>
@@ -3214,8 +3116,8 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
 
     <!-- ===== SIDEBAR TRÁI (LAPTOP): giống bố cục của Huynh Trưởng ===== -->
     <div id="glv-sidebar">
-      <div class="desktop-title-bar">
-        <img src="icons/icon-512.png" class="desktop-org-avatar" alt="">
+      <div class="desktop-title-bar tw-side-title-bar">
+        <img src="icons/icon-512.png" class="desktop-org-avatar tw-side-avatar" alt="">
         <span>XỨ ĐOÀN THÁNH ANRÊ</span>
       </div>
       <div class="glv-side-user">
@@ -3226,12 +3128,12 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
         </div>
       </div>
       <div class="glv-side-nav">
-        <button id="glv-side-lopcuatoi" class="desktop-footerbar-btn active" onclick="glvChuyenTab('lopcuatoi')"><i class="fas fa-chalkboard-teacher"></i> LỚP CỦA TÔI</button>
-        <button id="glv-side-dsachlop" class="desktop-footerbar-btn" onclick="glvChuyenTab('dsachlop')"><i class="fas fa-child"></i> THIẾU NHI</button>
-        <button id="glv-side-diemdanh" class="desktop-footerbar-btn" onclick="glvChuyenTab('diemdanh')"><i class="fas fa-qrcode"></i> ĐIỂM DANH</button>
-        <button id="glv-side-tiendo" class="desktop-footerbar-btn" onclick="glvChuyenTab('tiendo')"><i class="fas fa-book-open"></i> TIẾN ĐỘ</button>
+        <button id="glv-side-lopcuatoi" class="desktop-footerbar-btn active tw-nav-btn" onclick="glvChuyenTab('lopcuatoi')"><i class="fas fa-chalkboard-teacher"></i> LỚP CỦA TÔI</button>
+        <button id="glv-side-dsachlop" class="desktop-footerbar-btn tw-nav-btn" onclick="glvChuyenTab('dsachlop')"><i class="fas fa-child"></i> THIẾU NHI</button>
+        <button id="glv-side-diemdanh" class="desktop-footerbar-btn tw-nav-btn" onclick="glvChuyenTab('diemdanh')"><i class="fas fa-qrcode"></i> ĐIỂM DANH</button>
+        <button id="glv-side-tiendo" class="desktop-footerbar-btn tw-nav-btn" onclick="glvChuyenTab('tiendo')"><i class="fas fa-book-open"></i> TIẾN ĐỘ</button>
       </div>
-      <button class="desktop-settings-btn glv-side-settings" onclick="toggleMenuGLV(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
+      <button class="desktop-settings-btn tw-side-settings-btn glv-side-settings" onclick="toggleMenuGLV(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
     </div>
 
     <!-- ===== THANH TRÊN (ĐIỆN THOẠI): ảnh + tên + lớp, giống Huynh Trưởng ===== -->
@@ -3462,40 +3364,40 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
          laptop hơn (menu dọc bên trái) và đỡ chiếm mất chiều cao màn hình. -->
     <div id="desktop-sidebar" class="desktop-only">
       <div id="desktop-topbar" class="desktop-only">
-        <div class="desktop-title-bar">
-          <img src="icons/icon-512.png" class="desktop-org-avatar" onclick="toggleMenu(event)">
+        <div class="desktop-title-bar tw-side-title-bar">
+          <img src="icons/icon-512.png" class="desktop-org-avatar tw-side-avatar" onclick="toggleMenu(event)">
           <span>XỨ ĐOÀN THÁNH ANRÊ</span>
         </div>
-        <div id="desktop-settings-row">
+        <div id="desktop-settings-row" class="tw-flex tw-items-center tw-gap-2">
           <div class="xd-net" id="xd-net-desktop" data-level="0" title="Đang kiểm tra mạng…">
             <i class="fas fa-wifi xd-net-icon"></i><span class="xd-net-bars"><i></i><i></i><i></i></span>
           </div>
-          <button class="desktop-settings-btn" onclick="toggleMenu(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
+          <button class="desktop-settings-btn tw-side-settings-btn" onclick="toggleMenu(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
         </div>
       </div>
       <div id="desktop-footerbar" class="desktop-only">
-        <button class="desktop-footerbar-btn" title="Ctrl+Shift+1" onclick="showPage('thieunhi-page', null)"><i class="fas fa-users"></i> THIẾU NHI</button>
-        <button class="desktop-footerbar-btn" title="Ctrl+Shift+2" onclick="showPage('report', null)"><i class="fas fa-chart-bar"></i> BÁO CÁO</button>
-        <button class="desktop-footerbar-btn" title="Ctrl+Shift+3" onclick="showPage('quy-page', null); quyKhoiTao();"><i class="fas fa-coins"></i> THU QUỸ</button>
-        <button id="desktop-btn-duyet" class="desktop-footerbar-btn" title="Ctrl+Shift+4" style="display:none; position:relative;" onclick="showPage('approval-page', null)"><i class="fas fa-clipboard-check"></i> DUYỆT<span id="approval-badge-desktop" class="approval-unread-dot" style="display:none;"></span></button>
+        <button class="desktop-footerbar-btn tw-nav-btn" title="Ctrl+Shift+1" onclick="showPage('thieunhi-page', null)"><i class="fas fa-users"></i> THIẾU NHI</button>
+        <button class="desktop-footerbar-btn tw-nav-btn" title="Ctrl+Shift+2" onclick="showPage('report', null)"><i class="fas fa-chart-bar"></i> BÁO CÁO</button>
+        <button class="desktop-footerbar-btn tw-nav-btn" title="Ctrl+Shift+3" onclick="showPage('quy-page', null); quyKhoiTao();"><i class="fas fa-coins"></i> THU QUỸ</button>
+        <button id="desktop-btn-duyet" class="desktop-footerbar-btn tw-nav-btn" title="Ctrl+Shift+4" style="display:none; position:relative;" onclick="showPage('approval-page', null)"><i class="fas fa-clipboard-check"></i> DUYỆT<span id="approval-badge-desktop" class="approval-unread-dot" style="display:none;"></span></button>
       </div>
       <!-- Các chức năng lấy từ menu Cài đặt ra, bấm nhanh không cần mở menu.
            onclick giữ y hệt menu để dùng chung logic (không nhân bản code). -->
       <div id="desktop-quicktools" class="desktop-only">
-        <div class="desktop-quicktools-title">TIỆN ÍCH</div>
-        <div class="desktop-quicktools-grid">
-          <button class="desktop-tool-btn" title="Ctrl+Shift+5" onclick="openDiemDanhBuoi()"><i class="fas fa-qrcode"></i><span>Điểm danh buổi</span></button>
-          <button class="desktop-tool-btn" title="Ctrl+Shift+6" onclick="openKhanCap()"><i class="fas fa-triangle-exclamation"></i><span>Khẩn cấp</span></button>
-          <button class="desktop-tool-btn" title="Ctrl+Shift+7" onclick="openThiDua()"><i class="fas fa-trophy"></i><span>Thi đua</span></button>
-          <button class="desktop-tool-btn" title="Ctrl+Shift+8" onclick="openKiemTra()"><i class="fas fa-file-signature"></i><span>Bài kiểm tra</span></button>
-          <button class="desktop-tool-btn" title="Ctrl+Shift+9" onclick="openSoBoHT()"><i class="fas fa-address-card"></i><span>Sổ bộ HT</span></button>
-          <button class="desktop-tool-btn" onclick="openVanBanBieuMau()"><i class="fas fa-file-alt"></i><span>Văn bản</span></button>
-          <button class="desktop-tool-btn" onclick="openBaoCaoVangLe()"><i class="fas fa-file-pdf"></i><span>Báo cáo vắng</span></button>
-          <button class="desktop-tool-btn" onclick="window.XDThongBao && XDThongBao.moLichSu()"><i class="fas fa-bullhorn"></i><span>Thông báo</span></button>
-          <button id="desktop-tool-lichsu" class="desktop-tool-btn" style="display:none;" onclick="openLichSuChinhSuaTN()"><i class="fas fa-history"></i><span>Lịch sử TN</span></button>
-          <button id="desktop-tool-admin" class="desktop-tool-btn" style="display:none;" onclick="openAdminPanel()"><i class="fas fa-server"></i><span>Quản trị</span></button>
-          <button id="desktop-tool-bao-tri" class="desktop-tool-btn" style="display:none;" onclick="openBaoTriModal()"><i class="fas fa-wrench"></i><span>Bảo trì</span></button>
-          <button id="desktop-tool-bau-cu" class="desktop-tool-btn" onclick="showPage('bau-cu-page', null); bauCuKhoiTao();"><i class="fas fa-vote-yea"></i><span>Bầu cử</span></button>
+        <div class="desktop-quicktools-title tw-flex tw-items-center tw-gap-[7px] tw-px-0.5 tw-text-[11px] tw-font-extrabold tw-tracking-[.7px] tw-text-[var(--xd-muted)]">TIỆN ÍCH</div>
+        <div class="desktop-quicktools-grid tw-grid tw-grid-cols-2 tw-gap-[7px]">
+          <button class="desktop-tool-btn tw-tool-btn" title="Ctrl+Shift+5" onclick="openDiemDanhBuoi()"><i class="fas fa-qrcode"></i><span>Điểm danh buổi</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" title="Ctrl+Shift+6" onclick="openKhanCap()"><i class="fas fa-triangle-exclamation"></i><span>Khẩn cấp</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" title="Ctrl+Shift+7" onclick="openThiDua()"><i class="fas fa-trophy"></i><span>Thi đua</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" title="Ctrl+Shift+8" onclick="openKiemTra()"><i class="fas fa-file-signature"></i><span>Bài kiểm tra</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" title="Ctrl+Shift+9" onclick="openSoBoHT()"><i class="fas fa-address-card"></i><span>Sổ bộ HT</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" onclick="openVanBanBieuMau()"><i class="fas fa-file-alt"></i><span>Văn bản</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" onclick="openBaoCaoVangLe()"><i class="fas fa-file-pdf"></i><span>Báo cáo vắng</span></button>
+          <button class="desktop-tool-btn tw-tool-btn" onclick="window.XDThongBao && XDThongBao.moLichSu()"><i class="fas fa-bullhorn"></i><span>Thông báo</span></button>
+          <button id="desktop-tool-lichsu" class="desktop-tool-btn tw-tool-btn" style="display:none;" onclick="openLichSuChinhSuaTN()"><i class="fas fa-history"></i><span>Lịch sử TN</span></button>
+          <button id="desktop-tool-admin" class="desktop-tool-btn tw-tool-btn" style="display:none;" onclick="openAdminPanel()"><i class="fas fa-server"></i><span>Quản trị</span></button>
+          <button id="desktop-tool-bao-tri" class="desktop-tool-btn tw-tool-btn" style="display:none;" onclick="openBaoTriModal()"><i class="fas fa-wrench"></i><span>Bảo trì</span></button>
+          <button id="desktop-tool-bau-cu" class="desktop-tool-btn tw-tool-btn" onclick="showPage('bau-cu-page', null); bauCuKhoiTao();"><i class="fas fa-vote-yea"></i><span>Bầu cử</span></button>
         </div>
       </div>
     </div>
