@@ -3068,6 +3068,8 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
 .lock-notice i { margin-top:2px; color:#d32f2f; }
 body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(229,57,53,.4); color:#ffb4b0; }
 </style>
+  <!-- TAILWIND (phase 0): file tĩnh, prefix tw-, không preflight. Build: build-tailwind.ps1 -->
+  <link rel="stylesheet" href="tailwind.css">
 </head>
 <body>
   <!-- Lớp nền mờ phía sau cửa sổ nổi (chỉ hiển thị trên giao diện desktop) -->
@@ -3190,9 +3192,9 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
       <div class="login-right-col">
         <h2 class="login-right-title">Đăng nhập</h2>
         <p id="login-subtitle" style="font-size: 13px; color: #666; margin: 0 0 14px 0;">Hệ thống Huynh Trưởng</p>
-        <div style="display:flex; gap:8px; margin-bottom:14px;">
-          <div id="login-tab-ht" class="kt-tab-btn kt-tab-active" onclick="setLoginMode('ht')" style="flex:1; text-align:center; padding:10px; border-radius: var(--xd-radius-sm); cursor:pointer; font-weight:bold; font-size:12.5px;">Huynh Trưởng</div>
-          <div id="login-tab-glv" class="kt-tab-btn" onclick="setLoginMode('glv')" style="flex:1; text-align:center; padding:10px; border-radius: var(--xd-radius-sm); cursor:pointer; font-weight:bold; font-size:12.5px;">Giáo Lý Viên</div>
+        <div class="tw-flex tw-gap-2 tw-mb-3.5">
+          <div id="login-tab-ht" class="kt-tab-btn kt-tab-active tw-flex-1 tw-p-2.5 tw-text-center tw-rounded-xd tw-cursor-pointer tw-font-bold tw-text-[12.5px]" onclick="setLoginMode('ht')">Huynh Trưởng</div>
+          <div id="login-tab-glv" class="kt-tab-btn tw-flex-1 tw-p-2.5 tw-text-center tw-rounded-xd tw-cursor-pointer tw-font-bold tw-text-[12.5px]" onclick="setLoginMode('glv')">Giáo Lý Viên</div>
         </div>
         <input type="text" id="user" placeholder="Mã Huynh Trưởng">
         <input type="password" id="pass" placeholder="Mật khẩu">
