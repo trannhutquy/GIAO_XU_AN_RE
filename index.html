@@ -2649,6 +2649,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         </div>
       </div>
 
+      <div class="xd-season-decor xd-season-decor-mobile" data-base="xd-season-decor xd-season-decor-mobile" style="display:none;" aria-hidden="true"></div>
       <!-- Chỉ báo mạng nhỏ, nằm ngay bên trái nút Cài đặt -->
       <div class="xd-net" id="xd-net-mobile" data-level="0" title="Đang kiểm tra mạng…">
         <i class="fas fa-wifi xd-net-icon"></i><span class="xd-net-bars"><i></i><i></i><i></i></span>
@@ -6711,11 +6712,9 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       xdCapNhatChao();
     }
     function xdCapNhatTrangTriMua(mua, cfg) {
-      var host = document.getElementById("xd-season-decor");
-      if (!host) return;
+      var hosts = document.querySelectorAll(".xd-season-decor");
+      if (!hosts || !hosts.length) return;
       var show = mua && mua !== "thuongnien";
-      host.style.display = show ? "" : "none";
-      host.className = "xd-season-decor " + (show ? ("is-" + mua) : "");
       var html = "";
       if (mua === "vong") {
         // 4 cây nến Mùa Vọng (3 tím, 1 hồng) - tuần hiện tại sáng tương ứng
@@ -6734,7 +6733,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           html += '<div class="xd-candle'+(lit?' is-lit':'')+'">'
             + '<span class="xd-flame"></span>'
             + '<span class="xd-wick"></span>'
-            + '<span class="xd-wax" style="background:'+mauNen[i]+'"></span>'
+            + '<span class="xd-wax" style="background-color:'+mauNen[i]+'"></span>'
             + '<span class="xd-candle-base"></span>'
             + '</div>';
         }
@@ -6756,8 +6755,14 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           + '<span class="xd-lent-cross">✝</span>'
           + '<span class="xd-season-label xd-season-label-lent">Mùa Chay</span></div>';
       }
-      host.innerHTML = html;
-      // Cập nhật nhãn nhỏ trên header nếu có
+      for (var hi=0; hi<hosts.length; hi++) {
+        var host = hosts[hi];
+        var isMobile = (host.className || '').indexOf('xd-season-decor-mobile') >= 0 || (host.getAttribute('data-base')||'').indexOf('mobile')>=0;
+        host.style.display = show ? (isMobile ? "flex" : "") : "none";
+        var base = host.getAttribute("data-base") || "xd-season-decor";
+        host.className = base + (show ? (" is-" + mua) : "");
+        host.innerHTML = html;
+      }
       var pill = document.getElementById("xd-season-pill");
       if (pill) {
         pill.textContent = (cfg && cfg.ten) || "";

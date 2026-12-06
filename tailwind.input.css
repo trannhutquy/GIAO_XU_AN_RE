@@ -904,14 +904,60 @@ body.xd-mua-giangsinh #main-app > .header, body.xd-mua-phucsinh #main-app > .hea
 .xd-advent-leaf:nth-child(3){ left:-6px; top:20px; transform:rotate(-45deg); }
 .xd-advent-leaf:nth-child(4){ right:-6px; top:20px; transform:rotate(135deg); }
 .xd-advent-leaf:nth-child(5){ top:4px; right:2px; background:#c62828; width:8px; height:8px; border-radius:50%; }
-.xd-advent-candles { display:flex; align-items:flex-end; gap:6px; }
-.xd-candle { display:flex; flex-direction:column; align-items:center; width:16px; }
-.xd-wax { width:14px; height:34px; border-radius:3px 3px 2px 2px; display:block; }
-.xd-candle-base { width:18px; height:4px; background:#8d6e63; border-radius:2px; display:block; }
-.xd-wick { width:2px; height:5px; background:#5d4037; display:block; }
-.xd-flame { width:10px; height:14px; background:radial-gradient(ellipse at 50% 70%, #fff59d 0%, #ffb300 45%, #ff6f00 75%, rgba(255,111,0,0) 100%); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; display:block; opacity:0; transform:scale(.6); margin-bottom:1px; }
-.xd-candle.is-lit .xd-flame { opacity:1; transform:scale(1); animation:xdFlame .8s ease-in-out infinite alternate; }
-@keyframes xdFlame { 0% { transform:scale(1) rotate(-2deg); filter:brightness(1); } 100% { transform:scale(1.12) rotate(2deg) translateY(-1px); filter:brightness(1.15); } }
+.xd-advent-candles { display:flex; align-items:flex-end; gap:8px; padding-top:10px; }
+.xd-candle { display:flex; flex-direction:column; align-items:center; width:20px; position:relative; }
+.xd-wax {
+  width:16px; height:38px; display:block; position:relative;
+  border-radius:4px 4px 2px 2px;
+  box-shadow: inset 4px 0 5px rgba(255,255,255,.28), inset -4px 0 6px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.18);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.24) 0%, rgba(255,255,255,.30) 22%, rgba(255,255,255,.08) 50%, rgba(0,0,0,.20) 100%), linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 35%, rgba(0,0,0,.08) 100%);
+  background-blend-mode: soft-light;
+}
+.xd-wax::before {
+  content:""; position:absolute; left:2px; right:2px; top:2px; height:7px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.15) 55%, rgba(255,255,255,0) 100%);
+  border-radius:50%; pointer-events:none;
+}
+.xd-candle-base { width:22px; height:5px; background:linear-gradient(180deg,#a1887f,#6d4c41); border-radius:2px; display:block; box-shadow:0 1px 2px rgba(0,0,0,.25); }
+.xd-wick { width:2px; height:6px; background:linear-gradient(180deg,#3e2723,#5d4037); display:block; border-radius:1px; margin-bottom:-1px; z-index:2; }
+.xd-flame {
+  width:14px; height:24px; display:block; position:relative;
+  border-radius:50% 50% 45% 45% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(ellipse at 50% 82%, rgba(70,130,255,.95) 0%, rgba(70,130,255,0) 28%),
+    radial-gradient(ellipse at 50% 62%, #fffde7 0%, #fff59d 22%, #ffca28 42%, #ff9800 62%, #f4511e 82%, rgba(244,81,30,0) 100%);
+  opacity:0; transform:scale(.5) translateY(4px); margin-bottom:-1px;
+  filter: drop-shadow(0 0 4px rgba(255,183,77,.95)) drop-shadow(0 -2px 8px rgba(255,152,0,.65));
+  transform-origin: 50% 100%;
+}
+.xd-flame::before {
+  content:""; position:absolute; left:28%; right:28%; top:38%; bottom:14%;
+  background: radial-gradient(ellipse at 50% 70%, #ffffff 0%, #fff9c4 35%, rgba(255,235,59,0) 100%);
+  border-radius:50% 50% 45% 45% / 60% 60% 40% 40%;
+  opacity:.95;
+}
+.xd-flame::after {
+  content:""; position:absolute; left:-6px; right:-6px; top:-8px; bottom:2px;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255,193,7,.35) 0%, rgba(255,152,0,.18) 35%, rgba(255,87,34,0) 72%);
+  border-radius:50%; filter: blur(2px); z-index:-1;
+}
+.xd-candle.is-lit .xd-flame { opacity:1; transform:scale(1) translateY(0); animation:xdFlame .9s ease-in-out infinite alternate, xdFlicker 1.6s linear infinite; }
+.xd-candle.is-lit .xd-wick { box-shadow:0 -3px 4px rgba(255,160,60,.6); }
+.xd-candle.is-lit .xd-wax { box-shadow: inset 4px 0 5px rgba(255,255,255,.28), inset -4px 0 6px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.18), 0 -6px 10px rgba(255,183,77,.28); }
+@keyframes xdFlame {
+  0%   { transform:scaleY(1) scaleX(1) rotate(-1.5deg) translateY(0); }
+  25%  { transform:scaleY(1.05) scaleX(.96) rotate(1deg) translateY(-1px); }
+  50%  { transform:scaleY(.96) scaleX(1.04) rotate(-0.5deg) translateY(0); }
+  75%  { transform:scaleY(1.08) scaleX(.94) rotate(1.8deg) translateY(-1px); }
+  100% { transform:scaleY(1) scaleX(1) rotate(-1deg) translateY(0); }
+}
+@keyframes xdFlicker {
+  0%,100% { filter: drop-shadow(0 0 4px rgba(255,183,77,.95)) drop-shadow(0 -2px 8px rgba(255,152,0,.65)); }
+  20% { filter: drop-shadow(0 0 5px rgba(255,200,90,1)) drop-shadow(0 -3px 10px rgba(255,160,0,.75)); }
+  40% { filter: drop-shadow(0 0 3px rgba(255,170,60,.85)) drop-shadow(0 -2px 7px rgba(255,140,0,.55)); }
+  60% { filter: drop-shadow(0 0 6px rgba(255,210,100,1)) drop-shadow(0 -3px 11px rgba(255,170,0,.8)); }
+  80% { filter: drop-shadow(0 0 4px rgba(255,183,77,.9)) drop-shadow(0 -2px 8px rgba(255,152,0,.6)); }
+}
 
 /* Christmas: pine + blinking lights */
 .xd-noel { display:flex; align-items:flex-end; gap:8px; }
@@ -938,8 +984,42 @@ body.xd-mua-giangsinh .welcome-chip { background:#2e7d32; }
 body.xd-mua-phucsinh #welcome-name { color:#c62828; }
 body.xd-mua-phucsinh .welcome-chip { background:#f9a825; color:#5d3a00; }
 
-/* mobile: hide decor (space) but keep theme colors on header */
-@media (max-width: 991px) { #xd-season-decor { display:none !important; } }
+/* Mobile: compact season decor inside header */
+.xd-season-decor-mobile { display:flex; align-items:center; gap:6px; margin:0 6px 0 0; transform-origin:right center; flex-shrink:0; }
+.xd-season-decor-mobile .xd-advent { gap:6px; }
+.xd-season-decor-mobile .xd-advent-wreath { width:34px; height:34px; border-width:4px; }
+.xd-season-decor-mobile .xd-advent-leaf { width:7px; height:7px; }
+.xd-season-decor-mobile .xd-advent-leaf:nth-child(1){ top:-5px; left:12px; }
+.xd-season-decor-mobile .xd-advent-leaf:nth-child(2){ bottom:-5px; left:12px; }
+.xd-season-decor-mobile .xd-advent-leaf:nth-child(3){ left:-5px; top:12px; }
+.xd-season-decor-mobile .xd-advent-leaf:nth-child(4){ right:-5px; top:12px; }
+.xd-season-decor-mobile .xd-advent-leaf:nth-child(5){ top:2px; right:1px; width:6px; height:6px; }
+.xd-season-decor-mobile .xd-advent-candles { gap:4px; padding-top:6px; }
+.xd-season-decor-mobile .xd-candle { width:14px; }
+.xd-season-decor-mobile .xd-wax { width:12px; height:26px; }
+.xd-season-decor-mobile .xd-candle-base { width:16px; height:4px; }
+.xd-season-decor-mobile .xd-flame { width:10px; height:18px; }
+.xd-season-decor-mobile .xd-season-label { display:none; }
+.xd-season-decor-mobile .xd-noel { gap:5px; }
+.xd-season-decor-mobile .xd-noel-lights i { width:7px; height:10px; }
+.xd-season-decor-mobile .xd-noel-tree { width:34px; height:42px; }
+.xd-season-decor-mobile .xd-noel-tree .xd-star { font-size:13px; }
+.xd-season-decor-mobile .xd-noel-tree .xd-tree-body { border-left-width:15px; border-right-width:15px; border-bottom-width:26px; }
+.xd-season-decor-mobile .xd-tree-trunk { width:8px; height:6px; }
+.xd-season-decor-mobile .xd-lent-cross { font-size:22px; }
+.xd-season-decor-mobile .xd-easter-banner { padding:5px 10px; gap:6px; }
+.xd-season-decor-mobile .xd-easter-text { font-size:11px; letter-spacing:0; }
+.xd-season-decor-mobile .xd-easter-cross { font-size:14px; }
+.xd-season-decor-mobile .xd-easter-rays { width:80px; height:4px; }
+@media (max-width: 420px) {
+  .xd-season-decor-mobile .xd-advent-wreath { display:none; }
+  .xd-season-decor-mobile .xd-easter-text { font-size:10px; }
+  .xd-season-decor-mobile .xd-noel-lights i:nth-child(n+6) { display:none; }
+}
+@media (max-width: 360px) {
+  .xd-season-decor-mobile .xd-easter-banner { padding:4px 8px; gap:4px; }
+  .xd-season-decor-mobile .xd-easter-text { font-size:9.5px; }
+}
 /* dark mode tweaks */
 body.dark-mode .xd-season-label { color:#ce93d8; }
 body.dark-mode .xd-easter-banner { box-shadow:0 6px 18px rgba(0,0,0,.35); }
