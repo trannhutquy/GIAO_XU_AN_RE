@@ -1,6 +1,6 @@
 ﻿// Service worker: mÃ¡Â»Å¸ app TÃ¡Â»Â¨C THÃƒÅ’ tÃ¡Â»Â« bÃ¡Â»â„¢ nhÃ¡Â»â€º mÃƒÂ¡y, tÃ¡ÂºÂ£i bÃ¡ÂºÂ£n mÃ¡Â»â€ºi Ã¡Â»Å¸ nÃ¡Â»Ân, bÃƒÂ¡o khi cÃƒÂ³ bÃ¡ÂºÂ£n mÃ¡Â»â€ºi,
 // vÃƒÂ  nhÃ¡ÂºÂ­n THÃƒâ€NG BÃƒÂO Ã„ÂÃ¡ÂºÂ¨Y (Firebase Cloud Messaging) kÃ¡Â»Æ’ cÃ¡ÂºÂ£ khi app Ã„â€˜ang Ã„â€˜ÃƒÂ³ng.
-var VERSION = "v87";
+var VERSION = "v88";
 var SHELL = "shell-" + VERSION;
 var STATIC = "static-" + VERSION;
 // P5.3: bá» 3 áº£nh banner (~300 KB) khá»i danh sÃ¡ch cÃ i sáºµn â€” chÃºng náº±m dÆ°á»›i mÃ n
