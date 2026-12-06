@@ -2264,7 +2264,8 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         <div class="xd-pref-sec-title">2. Giao diện</div>
         <label class="xd-pref-row"><span><i class="fas fa-moon"></i> Giao diện Tối</span><input type="checkbox" id="xd-pref-dark"></label>
         <label class="xd-pref-row"><span><i class="fas fa-compress"></i> Gọn hơn (hiện nhiều nội dung)</span><input type="checkbox" id="xd-pref-compact"></label>
-        <div class="xd-pref-sec-title" style="margin-top:12px;">Màu nhấn</div>
+        <label class="xd-pref-row"><span><i class="fas fa-church"></i> Giao diện theo Mùa Phụng Vụ</span><input type="checkbox" id="xd-pref-season" checked></label>
+        <div class="xd-pref-sec-title" style="margin-top:12px;">Màu nhấn (Mùa Thường Niên)</div>
         <div id="xd-pref-colors">
           <button type="button" class="xd-pref-color" data-xd-color="#d32f2f" style="background:#d32f2f" title="Đỏ"></button>
           <button type="button" class="xd-pref-color" data-xd-color="#1565c0" style="background:#1565c0" title="Xanh dương"></button>
@@ -2572,6 +2573,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
          nút mở tuỳ biến. Dữ liệu được điền bằng JS ngay sau khi đăng nhập. -->
     <div id="desktop-welcome" class="desktop-only">
       <img id="welcome-avatar" src="icons/icon-512.png" alt="" decoding="async">
+      <div id="xd-season-decor" class="xd-season-decor" style="display:none;" aria-hidden="true"></div>
       <div id="welcome-text">
         <h2><span id="welcome-greeting"></span><span id="welcome-name"></span></h2>
         <div id="welcome-meta">
@@ -6613,7 +6615,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     // Không gọi server, không đổi dữ liệu Sheets; chỉ là sở thích giao diện.
     // ==========================================================
     var XD_PREF_MAC_DINH = {
-      dark: false, compact: false, accent: "#d32f2f",
+      dark: false, compact: false, accent: "#d32f2f", seasonTheme: true,
       hidden: [], order: ["profile-page", "absence", "work-page", "cttt"]
     };
     var XD_TEN_THE = {
@@ -6639,6 +6641,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         if (typeof o.dark === "boolean") p.dark = o.dark;
         if (typeof o.compact === "boolean") p.compact = o.compact;
         if (typeof o.accent === "string" && /^#[0-9a-f]{6}$/i.test(o.accent)) p.accent = o.accent;
+        if (typeof o.seasonTheme === "boolean") p.seasonTheme = o.seasonTheme;
         if (Array.isArray(o.order)) {
           var hop = o.order.filter(function (id) { return !!XD_TEN_THE[id]; });
           if (hop.length === 4) p.order = hop;
@@ -6655,11 +6658,42 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         if (currentUserMa) localStorage.setItem("xd_last_user", currentUserMa);
       } catch (e) {}
     }
+    function xdMuaPhungVuHienTai() {
+      try {
+        var tt = XD.Domain.LichPhungVu.thongTinNgay(new Date());
+        var loai = (tt && tt.loai) || "";
+        if (loai.indexOf("Vọng") >= 0) return "vong";
+        if (loai.indexOf("Chay") >= 0 || loai.indexOf("Tuần Thánh") >= 0) return "chay";
+        if (loai.indexOf("Giáng Sinh") >= 0) return "giangsinh";
+        if (loai.indexOf("Phục Sinh") >= 0) return "phucsinh";
+        return "thuongnien";
+      } catch (e) { return "thuongnien"; }
+    }
+    function xdCauHinhMua(mua) {
+      var map = {
+        vong:      { accent: "#6a1b9a", strong: "#4a148c", ten: "Mùa Vọng" },
+        chay:      { accent: "#7b1fa2", strong: "#4a148c", ten: "Mùa Chay" },
+        giangsinh: { accent: "#c62828", strong: "#b71c1c", ten: "Mùa Giáng Sinh" },
+        phucsinh:  { accent: "#c62828", strong: "#b71c1c", ten: "Mùa Phục Sinh" },
+        thuongnien:{ accent: null,      strong: null,      ten: "Mùa Thường Niên" }
+      };
+      return map[mua] || map.thuongnien;
+    }
     function xdApDungTuyChinh() {
       var p = xdDocTuyChinh();
       document.body.classList.toggle("dark-mode", !!p.dark);
       document.body.classList.toggle("xd-compact", !!p.compact);
-      try { document.documentElement.style.setProperty("--xd-accent", p.accent || XD_PREF_MAC_DINH.accent); } catch (e) {}
+      var mua = (p.seasonTheme !== false) ? xdMuaPhungVuHienTai() : "thuongnien";
+      var cfg = xdCauHinhMua(mua);
+      ["xd-mua-vong","xd-mua-chay","xd-mua-giangsinh","xd-mua-phucsinh"].forEach(function(c){ document.body.classList.remove(c); });
+      if (mua !== "thuongnien") document.body.classList.add("xd-mua-" + mua);
+      var accent = cfg.accent || p.accent || XD_PREF_MAC_DINH.accent;
+      var strong = cfg.strong || (p.accent || XD_PREF_MAC_DINH.accent);
+      try {
+        document.documentElement.style.setProperty("--xd-accent", accent);
+        document.documentElement.style.setProperty("--xd-accent-strong", strong);
+      } catch (e) {}
+      xdCapNhatTrangTriMua(mua, cfg);
       (p.order || []).forEach(function (id, i) {
         var el = document.getElementById(id);
         if (!el) return;
@@ -6675,6 +6709,60 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       if (label) label.textContent = p.dark ? "Giao diện Sáng" : "Giao diện Tối";
       if (icon) icon.className = p.dark ? "fas fa-sun" : "fas fa-moon";
       xdCapNhatChao();
+    }
+    function xdCapNhatTrangTriMua(mua, cfg) {
+      var host = document.getElementById("xd-season-decor");
+      if (!host) return;
+      var show = mua && mua !== "thuongnien";
+      host.style.display = show ? "" : "none";
+      host.className = "xd-season-decor " + (show ? ("is-" + mua) : "");
+      var html = "";
+      if (mua === "vong") {
+        // 4 cây nến Mùa Vọng (3 tím, 1 hồng) - tuần hiện tại sáng tương ứng
+        var tuan = 1;
+        try {
+          var tt = XD.Domain.LichPhungVu.thongTinNgay(new Date());
+          var dau = XD.Domain.LichPhungVu.chuaNhatVong(new Date().getFullYear());
+          tuan = Math.min(4, Math.max(1, Math.floor(XD.Domain.LichPhungVu.soNgay(new Date(), dau) / 7) + 1));
+        } catch(e) {}
+        var mauNen = ["#7b1fa2","#7b1fa2","#d81b60","#7b1fa2"];
+        html = '<div class="xd-advent" aria-label="Vòng hoa Mùa Vọng 4 nến">'
+          + '<div class="xd-advent-wreath"><span class="xd-advent-leaf"></span><span class="xd-advent-leaf"></span><span class="xd-advent-leaf"></span><span class="xd-advent-leaf"></span><span class="xd-advent-leaf"></span></div>'
+          + '<div class="xd-advent-candles">';
+        for (var i=0;i<4;i++) {
+          var lit = i < tuan;
+          html += '<div class="xd-candle'+(lit?' is-lit':'')+'">'
+            + '<span class="xd-flame"></span>'
+            + '<span class="xd-wick"></span>'
+            + '<span class="xd-wax" style="background:'+mauNen[i]+'"></span>'
+            + '<span class="xd-candle-base"></span>'
+            + '</div>';
+        }
+        html += '</div><div class="xd-season-label">Mùa Vọng</div></div>';
+      } else if (mua === "giangsinh") {
+        html = '<div class="xd-noel" aria-label="Mùa Giáng Sinh">'
+          + '<div class="xd-noel-lights">'
+          + '<i style="--c:#ff5252;--d:0s"></i><i style="--c:#66bb6a;--d:.2s"></i><i style="--c:#ffd54f;--d:.4s"></i><i style="--c:#ff5252;--d:.6s"></i><i style="--c:#66bb6a;--d:.8s"></i><i style="--c:#ffd54f;--d:1s"></i><i style="--c:#ff5252;--d:1.2s"></i><i style="--c:#66bb6a;--d:1.4s"></i>'
+          + '</div>'
+          + '<div class="xd-noel-tree" aria-hidden="true"><span class="xd-star">★</span><span class="xd-tree-body"></span><span class="xd-tree-trunk"></span></div>'
+          + '<div class="xd-season-label xd-season-label-noel">Mùa Giáng Sinh</div></div>';
+      } else if (mua === "phucsinh") {
+        html = '<div class="xd-easter" aria-label="Mùa Phục Sinh">'
+          + '<div class="xd-easter-banner"><span class="xd-easter-cross">✝</span><span class="xd-easter-text">Mừng Chúa Phục Sinh</span><span class="xd-easter-cross">✝</span></div>'
+          + '<div class="xd-easter-rays" aria-hidden="true"></div>'
+          + '</div>';
+      } else if (mua === "chay") {
+        html = '<div class="xd-lent" aria-label="Mùa Chay">'
+          + '<span class="xd-lent-cross">✝</span>'
+          + '<span class="xd-season-label xd-season-label-lent">Mùa Chay</span></div>';
+      }
+      host.innerHTML = html;
+      // Cập nhật nhãn nhỏ trên header nếu có
+      var pill = document.getElementById("xd-season-pill");
+      if (pill) {
+        pill.textContent = (cfg && cfg.ten) || "";
+        pill.style.display = (mua && mua !== "thuongnien") ? "" : "none";
+      }
     }
     function xdCapNhatChao() {
       var g = document.getElementById("welcome-greeting");
@@ -6737,9 +6825,10 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       xdPrefsTam = xdDocTuyChinh();
       var u = document.getElementById("xd-pref-user");
       if (u) u.textContent = currentUserMa || "này";
-      var dk = document.getElementById("xd-pref-dark"), ck = document.getElementById("xd-pref-compact");
+      var dk = document.getElementById("xd-pref-dark"), ck = document.getElementById("xd-pref-compact"), sk = document.getElementById("xd-pref-season");
       if (dk) dk.checked = !!xdPrefsTam.dark;
       if (ck) ck.checked = !!xdPrefsTam.compact;
+      if (sk) sk.checked = (xdPrefsTam.seasonTheme !== false);
       xdVeDanhSachThe(xdPrefsTam);
       xdToMauTrongModal(xdPrefsTam.accent);
       var m = document.getElementById("xd-pref-modal");
@@ -6754,8 +6843,10 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     function luuCaNhanHoa() {
       if (!xdPrefsTam) xdPrefsTam = xdDocTuyChinh();
       var dk = document.getElementById("xd-pref-dark"), ck = document.getElementById("xd-pref-compact");
+      var sk = document.getElementById("xd-pref-season");
       xdPrefsTam.dark = !!(dk && dk.checked);
       xdPrefsTam.compact = !!(ck && ck.checked);
+      xdPrefsTam.seasonTheme = !sk || !!sk.checked;
       var chon = document.querySelector(".xd-pref-color.xd-dang-chon");
       if (chon) xdPrefsTam.accent = chon.getAttribute("data-xd-color");
       var hidden = [], cbs = document.querySelectorAll("[data-xd-card]");

@@ -872,3 +872,74 @@
 .pv-legend span { display:inline-flex; align-items:center; gap:4px; }
 .pv-legend i { width:9px; height:9px; border-radius:50%; display:inline-block; }
 .pv-luu-y { font-size:11.5px; color:var(--xd-muted); margin-top:12px; line-height:1.5; }
+/* ==========================================================
+   Seasonal liturgical theme (Mùa Phụng Vụ) - applied via body class
+   Colors follow --xd-accent / --xd-accent-strong; decorations in #xd-season-decor.
+   ========================================================== */
+body.xd-mua-vong, body.xd-mua-chay { --xd-accent:#7b1fa2; --xd-accent-strong:#4a148c; }
+body.xd-mua-giangsinh { --xd-accent:#c62828; --xd-accent-strong:#b71c1c; }
+body.xd-mua-phucsinh { --xd-accent:#c62828; --xd-accent-strong:#b71c1c; }
+
+/* Header/nav tint by season (desktop + mobile header) */
+body.xd-mua-vong .header, body.xd-mua-chay .header { background:#6a1b9a; }
+body.xd-mua-vong .desktop-title-bar, body.xd-mua-chay .desktop-title-bar { background:#6a1b9a !important; }
+body.xd-mua-giangsinh .header { background:linear-gradient(90deg,#c62828 0%,#b71c1c 50%,#2e7d32 100%); }
+body.xd-mua-giangsinh .desktop-title-bar { background:linear-gradient(90deg,#c62828 0%,#b71c1c 50%,#2e7d32 100%) !important; }
+body.xd-mua-phucsinh .header { background:linear-gradient(90deg,#c62828 0%,#c62828 60%,#f9a825 100%); }
+body.xd-mua-phucsinh .desktop-title-bar { background:linear-gradient(90deg,#c62828 0%,#c62828 60%,#f9a825 100%) !important; }
+body.xd-mua-giangsinh #main-app > .header, body.xd-mua-phucsinh #main-app > .header { background-size:100% 100%; }
+
+/* Season decoration container in welcome bar */
+#xd-season-decor { display:flex; align-items:center; gap:10px; margin:0 10px 0 4px; flex-shrink:0; }
+.xd-season-label { font:700 12px 'Be Vietnam Pro','Segoe UI',sans-serif; color:#6a1b9a; white-space:nowrap; }
+.xd-season-label-noel { color:#2e7d32; }
+.xd-season-label-lent { color:#6a1b9a; }
+
+/* Advent wreath + 4 candles */
+.xd-advent { display:flex; align-items:flex-end; gap:10px; }
+.xd-advent-wreath { position:relative; width:54px; height:54px; border-radius:50%; border:5px solid #2e7d32; box-shadow:inset 0 0 0 3px #1b5e20; background:transparent; flex-shrink:0; }
+.xd-advent-leaf { position:absolute; width:10px; height:10px; background:#43a047; border-radius:50% 50% 50% 0; }
+.xd-advent-leaf:nth-child(1){ top:-6px; left:20px; transform:rotate(45deg); }
+.xd-advent-leaf:nth-child(2){ bottom:-6px; left:20px; transform:rotate(225deg); }
+.xd-advent-leaf:nth-child(3){ left:-6px; top:20px; transform:rotate(-45deg); }
+.xd-advent-leaf:nth-child(4){ right:-6px; top:20px; transform:rotate(135deg); }
+.xd-advent-leaf:nth-child(5){ top:4px; right:2px; background:#c62828; width:8px; height:8px; border-radius:50%; }
+.xd-advent-candles { display:flex; align-items:flex-end; gap:6px; }
+.xd-candle { display:flex; flex-direction:column; align-items:center; width:16px; }
+.xd-wax { width:14px; height:34px; border-radius:3px 3px 2px 2px; display:block; }
+.xd-candle-base { width:18px; height:4px; background:#8d6e63; border-radius:2px; display:block; }
+.xd-wick { width:2px; height:5px; background:#5d4037; display:block; }
+.xd-flame { width:10px; height:14px; background:radial-gradient(ellipse at 50% 70%, #fff59d 0%, #ffb300 45%, #ff6f00 75%, rgba(255,111,0,0) 100%); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; display:block; opacity:0; transform:scale(.6); margin-bottom:1px; }
+.xd-candle.is-lit .xd-flame { opacity:1; transform:scale(1); animation:xdFlame .8s ease-in-out infinite alternate; }
+@keyframes xdFlame { 0% { transform:scale(1) rotate(-2deg); filter:brightness(1); } 100% { transform:scale(1.12) rotate(2deg) translateY(-1px); filter:brightness(1.15); } }
+
+/* Christmas: pine + blinking lights */
+.xd-noel { display:flex; align-items:flex-end; gap:8px; }
+.xd-noel-lights { display:flex; gap:5px; align-items:center; padding-bottom:6px; }
+.xd-noel-lights i { width:9px; height:12px; border-radius:50%; background:var(--c); display:inline-block; box-shadow:0 0 6px var(--c); animation:xdBlink 1.2s ease-in-out infinite; animation-delay:var(--d); }
+@keyframes xdBlink { 0%,100% { opacity:.25; transform:scale(.8); box-shadow:0 0 2px var(--c); } 50% { opacity:1; transform:scale(1); box-shadow:0 0 10px var(--c); } }
+.xd-noel-tree { position:relative; width:44px; height:52px; display:flex; flex-direction:column; align-items:center; }
+.xd-noel-tree .xd-star { color:#ffd54f; font-size:16px; line-height:1; text-shadow:0 0 6px rgba(255,213,79,.9); margin-bottom:-2px; z-index:2; }
+.xd-noel-tree .xd-tree-body { width:0; height:0; border-left:20px solid transparent; border-right:20px solid transparent; border-bottom:34px solid #2e7d32; filter:drop-shadow(0 -10px 0 #388e3c); margin-top:-6px; }
+.xd-noel-tree .xd-tree-trunk { width:10px; height:8px; background:#6d4c41; border-radius:0 0 2px 2px; }
+body.xd-mua-giangsinh #welcome-name { color:#c62828; }
+body.xd-mua-giangsinh .welcome-chip { background:#2e7d32; }
+
+/* Lent */
+.xd-lent { display:flex; align-items:center; gap:8px; }
+.xd-lent-cross { font-size:28px; color:#6a1b9a; line-height:1; filter:drop-shadow(0 2px 4px rgba(74,20,140,.25)); }
+
+/* Easter */
+.xd-easter { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.xd-easter-banner { display:inline-flex; align-items:center; gap:10px; padding:7px 14px; border-radius:999px; background:linear-gradient(90deg,#c62828,#d32f2f 45%,#f9a825); color:#fff; box-shadow:0 6px 18px rgba(198,40,40,.25); }
+.xd-easter-cross { font-size:18px; color:#fff8e1; text-shadow:0 0 8px rgba(255,248,225,.8); }
+.xd-easter-text { font:800 14px 'Be Vietnam Pro','Segoe UI',sans-serif; letter-spacing:.3px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.2); }
+.xd-easter-rays { width:120px; height:6px; border-radius:999px; background:linear-gradient(90deg,rgba(249,168,37,0),#f9a825,rgba(249,168,37,0)); opacity:.9; }
+body.xd-mua-phucsinh #welcome-name { color:#c62828; }
+body.xd-mua-phucsinh .welcome-chip { background:#f9a825; color:#5d3a00; }
+
+/* mobile: hide decor (space) but keep theme colors on header */
+@media (max-width: 991px) { #xd-season-decor { display:none !important; } }
+/* dark mode tweaks */
+body.dark-mode .xd-season-label { color:#ce93d8; }
+body.dark-mode .xd-easter-banner { box-shadow:0 6px 18px rgba(0,0,0,.35); }
