@@ -576,3 +576,239 @@
   }
   :where(.calendar-day-box:hover) { transform: translateY(-3px) scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.06); }
 }
+/* ==========================================================
+   P2 batch 5 - GLV shell / sheet / ho so / diem danh co so
+   Base layout/shape. Unlayered (outside @layer) de giu cascade
+   giong CSS goc: thang rule element (input/textarea) unlayered,
+   nhung van thua dark-mode override co specificity cao hon.
+   Dark-mode/context overrides giu trong index.html.
+   ========================================================== */
+
+#glv-app { animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+#glv-app .bottom-nav { @apply tw-fixed; }
+#glv-nav-pill {
+  @apply tw-absolute tw-pointer-events-none tw-rounded-[var(--xd-radius-lg)];
+  top: 6px; height: calc(100% - 12px);
+  background: rgba(211,47,47,0.08);
+  transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 0;
+}
+#glv-app .nav-item { z-index: 1; }
+#glv-app [id^="glv-tab-"] { animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.glv-search {
+  @apply tw-w-full tw-box-border tw-mb-2.5 tw-text-[13px] tw-border tw-border-solid tw-border-[#ddd] tw-rounded-[var(--xd-radius-sm)] tw-px-3 tw-py-2.5;
+}
+.glv-tn-item.tap {
+  @apply tw-cursor-pointer tw-flex tw-justify-between tw-items-center tw-gap-2;
+  transition: background .15s;
+}
+.glv-tn-item.tap:hover { background: #fafafa; }
+.glv-tn-main { @apply tw-min-w-0; }
+.glv-tn-cc { @apply tw-flex tw-flex-wrap tw-items-center tw-gap-1.5 tw-text-[11px] tw-text-[#5b6270] tw-mt-[3px]; }
+.glv-tn-cc b { @apply tw-text-[#d32f2f]; }
+.glv-badge-warn {
+  @apply tw-text-[11.5px] tw-font-semibold tw-rounded-[99px] tw-px-2 tw-py-[1px];
+  background: #fff3e0; color: #e65100;
+}
+.glv-chev { @apply tw-text-[12px] tw-text-[#b0b4bb]; }
+
+.glv-sheet {
+  @apply tw-fixed tw-inset-0 tw-hidden tw-items-end tw-justify-center;
+  z-index: 450; background: rgba(0,0,0,0.45);
+}
+.glv-sheet.open { @apply tw-flex; }
+.glv-sheet-box {
+  @apply tw-w-full tw-overflow-y-auto tw-box-border tw-bg-white;
+  max-width: 520px; max-height: 92vh;
+  border-radius: var(--xd-radius-lg) var(--xd-radius-lg) 0 0;
+  padding: 16px 16px 24px;
+  animation: glvSheetUp .26s cubic-bezier(.16,1,.3,1);
+}
+.glv-hs-name { @apply tw-text-[17px] tw-font-extrabold tw-text-[#2c3e50] tw-leading-[1.3]; }
+.glv-hs-sub { @apply tw-text-[12px] tw-text-[#8a8f98] tw-mt-0.5; }
+.glv-hs-x {
+  @apply tw-cursor-pointer tw-text-[14px] tw-shrink-0 tw-bg-[#f1f2f4] tw-text-[#555];
+  border: none; border-radius: 50%; width: 32px; height: 32px;
+}
+.glv-hs-sec {
+  @apply tw-mt-4 tw-text-[11px] tw-font-extrabold tw-uppercase tw-tracking-[0.5px] tw-text-[#d32f2f];
+}
+.glv-hs-row {
+  @apply tw-flex tw-gap-2.5 tw-py-[7px] tw-text-[13px];
+  border-bottom: 1px dashed #eee;
+}
+.glv-hs-row .lb { @apply tw-text-[#6b7280]; flex: 0 0 42%; }
+.glv-hs-row .gt { @apply tw-flex-1 tw-font-semibold tw-text-[#2c3e50] tw-text-right tw-break-words; }
+.glv-hs-contact {
+  @apply tw-flex tw-justify-between tw-items-center tw-gap-2 tw-py-2;
+  border-bottom: 1px dashed #eee;
+}
+.glv-hs-contact .who { @apply tw-min-w-0 tw-text-[13px] tw-font-semibold; }
+.glv-hs-contact .sdt { @apply tw-text-[12px] tw-text-[#6b7280] tw-font-normal; }
+.glv-hs-btns { @apply tw-flex tw-gap-1.5 tw-shrink-0; }
+.glv-hs-btns a, .glv-hs-btns button {
+  @apply tw-rounded-[var(--xd-radius-sm)] tw-flex tw-items-center tw-justify-center tw-text-[13px] tw-cursor-pointer tw-no-underline;
+  border: none; width: 34px; height: 34px;
+}
+.glv-bt-go { background: #e8f5e9; color: #2e7d32; }
+.glv-bt-zalo { background: #e3f2fd; color: #1565c0; }
+.glv-bt-sms { background: #fff3e0; color: #ef6c00; }
+
+.glv-cc-grid { @apply tw-grid tw-grid-cols-3 tw-gap-2 tw-mt-2; }
+.glv-cc-cell { @apply tw-text-center tw-rounded-[var(--xd-radius-md)] tw-py-[9px] tw-px-1.5; background: #f7f8fa; }
+.glv-cc-cell b { @apply tw-block tw-text-[17px] tw-text-[#2c3e50]; }
+.glv-cc-cell span { @apply tw-text-[11.5px] tw-text-[#6b7280] tw-uppercase tw-tracking-[0.3px]; }
+.glv-cc-bar { @apply tw-h-2 tw-overflow-hidden tw-my-2.5 tw-mb-1 tw-rounded-[99px]; background: #eceff3; }
+.glv-cc-bar i { @apply tw-block tw-h-full; background: #43a047; }
+.glv-cc-note { @apply tw-text-[11.5px] tw-text-[#6b7280]; }
+.glv-hs-note {
+  @apply tw-w-full tw-box-border tw-min-h-[64px] tw-px-[11px] tw-py-[9px] tw-border tw-border-solid tw-border-[#ddd] tw-rounded-[var(--xd-radius-sm)] tw-text-[13px];
+  font-family: inherit; resize: vertical;
+}
+.glv-mini-btn {
+  @apply tw-border tw-border-solid tw-border-[#ddd] tw-bg-white tw-rounded-[var(--xd-radius-sm)] tw-px-2.5 tw-py-[7px] tw-text-[12px] tw-cursor-pointer tw-text-[#2c3e50];
+}
+.glv-dd-row {
+  @apply tw-flex tw-items-center tw-gap-2 tw-py-2;
+  border-bottom: 1px dashed #eee;
+}
+.glv-dd-row .ten { @apply tw-flex-1 tw-min-w-0 tw-text-[13px] tw-font-semibold; }
+.glv-dd-row .ten small { @apply tw-block tw-font-normal tw-text-[#8a8f98] tw-text-[11px]; }
+.glv-seg { @apply tw-flex tw-gap-1 tw-shrink-0; }
+.glv-seg button {
+  @apply tw-border tw-border-solid tw-border-[#ddd] tw-bg-white tw-rounded-[var(--xd-radius-sm)] tw-text-[11px] tw-cursor-pointer tw-text-[#6b7280];
+  width: 34px; height: 30px;
+}
+.glv-seg button.on-co { background: #43a047; border-color: #43a047; color: #fff; }
+.glv-seg button.on-vang { background: #e53935; border-color: #e53935; color: #fff; }
+.glv-seg button.on-phep { background: #fb8c00; border-color: #fb8c00; color: #fff; }
+
+.glv-ls-item {
+  @apply tw-flex tw-justify-between tw-gap-2 tw-py-[7px] tw-text-[13px];
+  border-bottom: 1px dashed #eee;
+}
+.glv-ls-item .tt { @apply tw-text-[11.5px] tw-font-bold; }
+.glv-tt-co { color: #2e7d32; }
+.glv-tt-vang { color: #c62828; }
+.glv-tt-phep { color: #ef6c00; }
+.glv-ls-x { @apply tw-bg-transparent tw-text-[#c62828] tw-cursor-pointer tw-text-[12px]; border: none; }
+
+#glv-sidebar { @apply tw-hidden; }
+/* ==========================================================
+   P2 batch 5 - GLV shell / sheet / ho so / diem danh co so
+   Base layout/shape. Unlayered (outside @layer) de giu cascade
+   giong CSS goc. Dark/context overrides giu trong index.html.
+   ========================================================== */
+
+#glv-app { animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+#glv-app .bottom-nav { @apply tw-fixed; }
+#glv-nav-pill {
+  @apply tw-absolute tw-pointer-events-none tw-rounded-[var(--xd-radius-lg)];
+  top: 6px; height: calc(100% - 12px);
+  background: rgba(211,47,47,0.08);
+  transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 0;
+}
+#glv-app .nav-item { z-index: 1; }
+#glv-app [id^="glv-tab-"] { animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.glv-search {
+  @apply tw-w-full tw-box-border tw-mb-2.5 tw-text-[13px] tw-border tw-border-solid tw-border-[#ddd] tw-rounded-[var(--xd-radius-sm)] tw-px-3 tw-py-2.5;
+}
+.glv-tn-item.tap {
+  @apply tw-cursor-pointer tw-flex tw-justify-between tw-items-center tw-gap-2;
+  transition: background .15s;
+}
+.glv-tn-item.tap:hover { background: #fafafa; }
+.glv-tn-main { @apply tw-min-w-0; }
+.glv-tn-cc { @apply tw-flex tw-flex-wrap tw-items-center tw-gap-1.5 tw-text-[11px] tw-text-[#5b6270] tw-mt-[3px]; }
+.glv-tn-cc b { @apply tw-text-[#d32f2f]; }
+.glv-badge-warn {
+  @apply tw-text-[11.5px] tw-font-semibold tw-rounded-[99px] tw-px-2 tw-py-[1px];
+  background: #fff3e0; color: #e65100;
+}
+.glv-chev { @apply tw-text-[12px] tw-text-[#b0b4bb]; }
+
+.glv-sheet {
+  @apply tw-fixed tw-inset-0 tw-hidden tw-items-end tw-justify-center;
+  z-index: 450; background: rgba(0,0,0,0.45);
+}
+.glv-sheet.open { @apply tw-flex; }
+.glv-sheet-box {
+  @apply tw-w-full tw-overflow-y-auto tw-box-border tw-bg-white;
+  max-width: 520px; max-height: 92vh;
+  border-radius: var(--xd-radius-lg) var(--xd-radius-lg) 0 0;
+  padding: 16px 16px 24px;
+  animation: glvSheetUp .26s cubic-bezier(.16,1,.3,1);
+}
+.glv-hs-name { @apply tw-text-[17px] tw-font-extrabold tw-text-[#2c3e50] tw-leading-[1.3]; }
+.glv-hs-sub { @apply tw-text-[12px] tw-text-[#8a8f98] tw-mt-0.5; }
+.glv-hs-x {
+  @apply tw-cursor-pointer tw-text-[14px] tw-shrink-0 tw-bg-[#f1f2f4] tw-text-[#555];
+  border: none; border-radius: 50%; width: 32px; height: 32px;
+}
+.glv-hs-sec {
+  @apply tw-mt-4 tw-text-[11px] tw-font-extrabold tw-uppercase tw-tracking-[0.5px] tw-text-[#d32f2f];
+}
+.glv-hs-row {
+  @apply tw-flex tw-gap-2.5 tw-py-[7px] tw-text-[13px];
+  border-bottom: 1px dashed #eee;
+}
+.glv-hs-row .lb { @apply tw-text-[#6b7280]; flex: 0 0 42%; }
+.glv-hs-row .gt { @apply tw-flex-1 tw-font-semibold tw-text-[#2c3e50] tw-text-right tw-break-words; }
+.glv-hs-contact {
+  @apply tw-flex tw-justify-between tw-items-center tw-gap-2 tw-py-2;
+  border-bottom: 1px dashed #eee;
+}
+.glv-hs-contact .who { @apply tw-min-w-0 tw-text-[13px] tw-font-semibold; }
+.glv-hs-contact .sdt { @apply tw-text-[12px] tw-text-[#6b7280] tw-font-normal; }
+.glv-hs-btns { @apply tw-flex tw-gap-1.5 tw-shrink-0; }
+.glv-hs-btns a, .glv-hs-btns button {
+  @apply tw-rounded-[var(--xd-radius-sm)] tw-flex tw-items-center tw-justify-center tw-text-[13px] tw-cursor-pointer tw-no-underline;
+  border: none; width: 34px; height: 34px;
+}
+.glv-bt-go { background: #e8f5e9; color: #2e7d32; }
+.glv-bt-zalo { background: #e3f2fd; color: #1565c0; }
+.glv-bt-sms { background: #fff3e0; color: #ef6c00; }
+
+.glv-cc-grid { @apply tw-grid tw-grid-cols-3 tw-gap-2 tw-mt-2; }
+.glv-cc-cell { @apply tw-text-center tw-rounded-[var(--xd-radius-md)] tw-py-[9px] tw-px-1.5; background: #f7f8fa; }
+.glv-cc-cell b { @apply tw-block tw-text-[17px] tw-text-[#2c3e50]; }
+.glv-cc-cell span { @apply tw-text-[11.5px] tw-text-[#6b7280] tw-uppercase tw-tracking-[0.3px]; }
+.glv-cc-bar { @apply tw-h-2 tw-overflow-hidden tw-my-2.5 tw-mb-1 tw-rounded-[99px]; background: #eceff3; }
+.glv-cc-bar i { @apply tw-block tw-h-full; background: #43a047; }
+.glv-cc-note { @apply tw-text-[11.5px] tw-text-[#6b7280]; }
+.glv-hs-note {
+  @apply tw-w-full tw-box-border tw-min-h-[64px] tw-px-[11px] tw-py-[9px] tw-border tw-border-solid tw-border-[#ddd] tw-rounded-[var(--xd-radius-sm)] tw-text-[13px];
+  font-family: inherit; resize: vertical;
+}
+.glv-mini-btn {
+  @apply tw-border tw-border-solid tw-border-[#ddd] tw-bg-white tw-rounded-[var(--xd-radius-sm)] tw-px-2.5 tw-py-[7px] tw-text-[12px] tw-cursor-pointer tw-text-[#2c3e50];
+}
+.glv-dd-row {
+  @apply tw-flex tw-items-center tw-gap-2 tw-py-2;
+  border-bottom: 1px dashed #eee;
+}
+.glv-dd-row .ten { @apply tw-flex-1 tw-min-w-0 tw-text-[13px] tw-font-semibold; }
+.glv-dd-row .ten small { @apply tw-block tw-font-normal tw-text-[#8a8f98] tw-text-[11px]; }
+.glv-seg { @apply tw-flex tw-gap-1 tw-shrink-0; }
+.glv-seg button {
+  @apply tw-border tw-border-solid tw-border-[#ddd] tw-bg-white tw-rounded-[var(--xd-radius-sm)] tw-text-[11px] tw-cursor-pointer tw-text-[#6b7280];
+  width: 34px; height: 30px;
+}
+.glv-seg button.on-co { background: #43a047; border-color: #43a047; color: #fff; }
+.glv-seg button.on-vang { background: #e53935; border-color: #e53935; color: #fff; }
+.glv-seg button.on-phep { background: #fb8c00; border-color: #fb8c00; color: #fff; }
+
+.glv-ls-item {
+  @apply tw-flex tw-justify-between tw-gap-2 tw-py-[7px] tw-text-[13px];
+  border-bottom: 1px dashed #eee;
+}
+.glv-ls-item .tt { @apply tw-text-[11.5px] tw-font-bold; }
+.glv-tt-co { color: #2e7d32; }
+.glv-tt-vang { color: #c62828; }
+.glv-tt-phep { color: #ef6c00; }
+.glv-ls-x { @apply tw-bg-transparent tw-text-[#c62828] tw-cursor-pointer tw-text-[12px]; border: none; }
+
+#glv-sidebar { @apply tw-hidden; }
