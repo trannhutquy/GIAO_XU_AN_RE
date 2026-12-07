@@ -2264,7 +2264,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         <div class="xd-pref-sec-title">2. Giao diện</div>
         <label class="xd-pref-row"><span><i class="fas fa-moon"></i> Giao diện Tối</span><input type="checkbox" id="xd-pref-dark"></label>
         <label class="xd-pref-row"><span><i class="fas fa-compress"></i> Gọn hơn (hiện nhiều nội dung)</span><input type="checkbox" id="xd-pref-compact"></label>
-        <label class="xd-pref-row"><span><i class="fas fa-church"></i> Giao diện theo Mùa Phụng Vụ</span><input type="checkbox" id="xd-pref-season" checked></label>
+        <label class="xd-pref-row"><span><i class="fas fa-church"></i> Giao diện theo Mùa & Lễ hội</span><input type="checkbox" id="xd-pref-season" checked></label>
         <div class="xd-pref-sec-title" style="margin-top:12px;">Màu nhấn (Mùa Thường Niên)</div>
         <div id="xd-pref-colors">
           <button type="button" class="xd-pref-color" data-xd-color="#d32f2f" style="background:#d32f2f" title="Đỏ"></button>
@@ -6670,8 +6670,34 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         return "thuongnien";
       } catch (e) { return "thuongnien"; }
     }
+    function xdTetAmHienTai(now) {
+      // Mùng 1 Tết Âm lịch (dương lịch) - 30 Tết đến mùng 7
+      var TET = {2024:[2,10],2025:[1,29],2026:[2,17],2027:[2,6],2028:[1,26],2029:[2,13],2030:[2,3],2031:[1,23],2032:[2,11],2033:[1,31],2034:[2,19],2035:[2,8],2036:[1,28],2037:[2,15],2038:[2,4],2039:[1,24],2040:[2,12]};
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var years = [d.getFullYear()-1, d.getFullYear(), d.getFullYear()+1];
+      for (var i=0;i<years.length;i++) {
+        var y = years[i], t = TET[y]; if (!t) continue;
+        var m1 = new Date(y, t[0]-1, t[1]);
+        var start = new Date(m1.getFullYear(), m1.getMonth(), m1.getDate()-1);
+        var end = new Date(m1.getFullYear(), m1.getMonth(), m1.getDate()+6);
+        if (d >= start && d <= end) return true;
+      }
+      return false;
+    }
+    function xdTetTayHienTai(now) {
+      var m = now.getMonth()+1, day = now.getDate();
+      return (m === 12 && day >= 30) || (m === 1 && day <= 2);
+    }
+    function xdLeHoiHienTai() {
+      var now = new Date();
+      if (xdTetAmHienTai(now)) return "tetam";
+      if (xdTetTayHienTai(now)) return "tettay";
+      return null;
+    }
     function xdCauHinhMua(mua) {
       var map = {
+        tetam:     { accent: "#d90429", strong: "#b00020", ten: "Tết Nguyên Đán" },
+        tettay:    { accent: "#1565c0", strong: "#0d47a1", ten: "Tết Dương Lịch" },
         vong:      { accent: "#6a1b9a", strong: "#4a148c", ten: "Mùa Vọng" },
         chay:      { accent: "#7b1fa2", strong: "#4a148c", ten: "Mùa Chay" },
         giangsinh: { accent: "#c62828", strong: "#b71c1c", ten: "Mùa Giáng Sinh" },
@@ -6685,16 +6711,18 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       document.body.classList.toggle("dark-mode", !!p.dark);
       document.body.classList.toggle("xd-compact", !!p.compact);
       var mua = (p.seasonTheme !== false) ? xdMuaPhungVuHienTai() : "thuongnien";
-      var cfg = xdCauHinhMua(mua);
-      ["xd-mua-vong","xd-mua-chay","xd-mua-giangsinh","xd-mua-phucsinh"].forEach(function(c){ document.body.classList.remove(c); });
-      if (mua !== "thuongnien") document.body.classList.add("xd-mua-" + mua);
+      var lehoi = (p.seasonTheme !== false) ? xdLeHoiHienTai() : null;
+      var active = lehoi || mua;
+      var cfg = xdCauHinhMua(active);
+      ["xd-mua-vong","xd-mua-chay","xd-mua-giangsinh","xd-mua-phucsinh","xd-mua-tetam","xd-mua-tettay"].forEach(function(c){ document.body.classList.remove(c); });
+      if (active !== "thuongnien") document.body.classList.add("xd-mua-" + active);
       var accent = cfg.accent || p.accent || XD_PREF_MAC_DINH.accent;
       var strong = cfg.strong || (p.accent || XD_PREF_MAC_DINH.accent);
       try {
         document.documentElement.style.setProperty("--xd-accent", accent);
         document.documentElement.style.setProperty("--xd-accent-strong", strong);
       } catch (e) {}
-      xdCapNhatTrangTriMua(mua, cfg);
+      xdCapNhatTrangTriMua(active, cfg);
       (p.order || []).forEach(function (id, i) {
         var el = document.getElementById(id);
         if (!el) return;
@@ -6754,6 +6782,29 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         html = '<div class="xd-lent" aria-label="Mùa Chay">'
           + '<span class="xd-lent-cross">✝</span>'
           + '<span class="xd-season-label xd-season-label-lent">Mùa Chay</span></div>';
+} else if (mua === "tettay") {
+        var y = new Date().getFullYear();
+        var mm = new Date().getMonth()+1;
+        if (mm === 12) y = y + 1;
+        html = '<div class="xd-ny" aria-label="Tết Dương Lịch">'
+          + '<div class="xd-ny-fireworks" aria-hidden="true">'
+          + '<span class="xd-ny-burst" style="--x:8px;--y:6px;--c:#ffd54f;--d:0s"></span>'
+          + '<span class="xd-ny-burst" style="--x:38px;--y:14px;--c:#80d8ff;--d:.5s"></span>'
+          + '<span class="xd-ny-burst" style="--x:68px;--y:4px;--c:#ff80ab;--d:1s"></span>'
+          + '</div>'
+          + '<div class="xd-ny-banner"><span class="xd-ny-year">'+y+'</span><span class="xd-ny-text">Happy New Year</span></div>'
+          + '</div>';
+      } else if (mua === "tetam") {
+        html = '<div class="xd-tet" aria-label="Tết Nguyên Đán">'
+          + '<div class="xd-tet-lantern xd-tet-lantern-l"><span class="xd-tet-lantern-top"></span><span class="xd-tet-lantern-body"></span><span class="xd-tet-lantern-tassel"></span></div>'
+          + '<div class="xd-tet-banner">'
+          +   '<div class="xd-tet-couplet xd-tet-couplet-l"><span>Xuân mới</span><span>chan hoà</span><span>trên đất nước</span></div>'
+          +   '<div class="xd-tet-center"><span class="xd-tet-text">Chúc Mừng Năm Mới</span><span class="xd-tet-sub">An Khang • Thịnh Vượng</span></div>'
+          +   '<div class="xd-tet-couplet xd-tet-couplet-r"><span>Tin Mừng</span><span>loan báo</span><span>đến muôn dân</span></div>'
+          + '</div>'
+          + '<div class="xd-tet-lantern xd-tet-lantern-r"><span class="xd-tet-lantern-top"></span><span class="xd-tet-lantern-body"></span><span class="xd-tet-lantern-tassel"></span></div>'
+          + '<div class="xd-tet-blossoms" aria-hidden="true"><span class="xd-blossom" style="--x:6%;--y:18%;--d:0s;--c:#ffd54f"></span><span class="xd-blossom" style="--x:18%;--y:72%;--d:.4s;--c:#ff8a80"></span><span class="xd-blossom" style="--x:82%;--y:20%;--d:.8s;--c:#ffd54f"></span><span class="xd-blossom" style="--x:92%;--y:68%;--d:1.2s;--c:#ff80ab"></span><span class="xd-blossom" style="--x:50%;--y:8%;--d:.6s;--c:#fff59d"></span></div>'
+          + '</div>';
       }
       for (var hi=0; hi<hosts.length; hi++) {
         var host = hosts[hi];
@@ -13731,7 +13782,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     var item = null;
     (quyChiTieuState.dsChi || []).forEach(function (kc) { if (Number(kc.rowIndex) === Number(rowIndex)) item = kc; });
     if (!item) { showToast("Không tìm thấy khoản chi này. Vui lòng tải lại danh sách.", "error"); return; }
-    appConfirm({ title: 'Xoá khoản chi?', message: 'Xoá "' + (item.noiDung || '') + '" — ' + Number(item.soTien || 0).toLocaleString('vi-VN') + 'đ?\nThao tác này không thể hoàn tác.', okText: 'Xoá', danger: true }, function (ok) {
+    appConfirm({ title: 'Xoá khoản chi?', message: 'Xoá "' + (item.noiDung || '') + '" — ' + Number(item.soTien || 0).toLocaleString('vi-VN') + 'đ?\r\nThao tác này không thể hoàn tác.', okText: 'Xoá', danger: true }, function (ok) {
       if (!ok) return;
       google.script.run.withSuccessHandler(function (res) {
         if (!res || !res.success) { showToast(res && res.error ? res.error : "Lỗi khi xoá!", "error"); return; }
@@ -15139,14 +15190,14 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
   }
 
   function admGLVDatLaiMatKhau(maSo, ten, btn) {
-    if (!confirm("Đặt lại mật khẩu cho " + ten + " (" + maSo + ")?\nMật khẩu cũ sẽ không còn dùng được.")) return;
+    if (!confirm("Đặt lại mật khẩu cho " + ten + " (" + maSo + ")?\r\nMật khẩu cũ sẽ không còn dùng được.")) return;
     var chuGoc = btn.innerText;
     btn.disabled = true; btn.innerText = "Đang xử lý...";
     google.script.run
       .withSuccessHandler(function (res) {
         btn.disabled = false; btn.innerText = chuGoc;
         if (!res.success) { showToast(res.error, "error"); return; }
-        alert("Mật khẩu tạm thời mới cho " + maSo + " là: " + res.matKhauMoi + "\n\nVui lòng thông báo trực tiếp cho Giáo Lý Viên.");
+        alert("Mật khẩu tạm thời mới cho " + maSo + " là: " + res.matKhauMoi + "\r\n\r\nVui lòng thông báo trực tiếp cho Giáo Lý Viên.");
       })
       .withFailureHandler(function (err) { btn.disabled = false; btn.innerText = chuGoc; showToast("Lỗi kết nối: " + err, "error"); })
       .admDatLaiMatKhauGLV(currentUserToken, maSo);
@@ -15222,7 +15273,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           btn.disabled = false; btn.innerText = chuGoc;
           if (!res.success) { showToast(res.error, "error"); return; }
           admGLVDongModal(); admGLVKhoiTao();
-          alert("Đã tạo tài khoản " + res.maSo + "\nMật khẩu tạm thời: " + res.matKhauTam + "\n\nVui lòng thông báo trực tiếp cho Giáo Lý Viên.");
+          alert("Đã tạo tài khoản " + res.maSo + "\r\nMật khẩu tạm thời: " + res.matKhauTam + "\r\n\r\nVui lòng thông báo trực tiếp cho Giáo Lý Viên.");
         })
         .withFailureHandler(function (err) { btn.disabled = false; btn.innerText = chuGoc; showToast("Lỗi kết nối: " + err, "error"); })
         .admThemGLV(currentUserToken, thongTin);
@@ -15710,11 +15761,11 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
   }
 
   function admDuyetYeuCauQuenMK(maYeuCau, maHT, ten) {
-    if (!confirm("Cấp mật khẩu tạm thời mới cho " + ten + " (" + maHT + ")?\nMật khẩu cũ của họ sẽ không còn dùng được.")) return;
+    if (!confirm("Cấp mật khẩu tạm thời mới cho " + ten + " (" + maHT + ")?\r\nMật khẩu cũ của họ sẽ không còn dùng được.")) return;
     google.script.run.withSuccessHandler(function (res) {
       if (res && res.success) {
         showToast("Đã cấp mật khẩu mới cho " + res.maHT, "success");
-        alert("Mật khẩu tạm thời mới cho " + res.maHT + " là: " + res.matKhauMoi + "\n\nVui lòng thông báo trực tiếp cho Huynh Trưởng và nhắc họ đổi mật khẩu ngay sau khi đăng nhập.");
+        alert("Mật khẩu tạm thời mới cho " + res.maHT + " là: " + res.matKhauMoi + "\r\n\r\nVui lòng thông báo trực tiếp cho Huynh Trưởng và nhắc họ đổi mật khẩu ngay sau khi đăng nhập.");
         admLoadYeuCauQuenMK();
       } else {
         showToast((res && res.error) || "Có lỗi xảy ra!", "error");
@@ -15782,11 +15833,11 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
   }
 
   function admDuyetYeuCauQuenMKGLV(maYeuCau, maGLV, ten) {
-    if (!confirm("Cấp mật khẩu tạm thời mới cho " + ten + " (" + maGLV + ")?\nMật khẩu cũ của họ sẽ không còn dùng được.")) return;
+    if (!confirm("Cấp mật khẩu tạm thời mới cho " + ten + " (" + maGLV + ")?\r\nMật khẩu cũ của họ sẽ không còn dùng được.")) return;
     google.script.run.withSuccessHandler(function (res) {
       if (res && res.success) {
         showToast("Đã cấp mật khẩu mới cho " + res.maGLV, "success");
-        alert("Mật khẩu tạm thời mới cho " + res.maGLV + " là: " + res.matKhauMoi + "\n\nVui lòng thông báo trực tiếp cho Giáo Lý Viên.");
+        alert("Mật khẩu tạm thời mới cho " + res.maGLV + " là: " + res.matKhauMoi + "\r\n\r\nVui lòng thông báo trực tiếp cho Giáo Lý Viên.");
         admLoadYeuCauQuenMKGLV();
       } else {
         showToast((res && res.error) || "Có lỗi xảy ra!", "error");
@@ -17040,8 +17091,8 @@ var APP_PHIEN_BAN = {
     if (!nd) { bao("Vui lòng nhập nội dung.", "var(--adm-danger)"); return; }
     if (hen && !ms) { bao("Vui lòng chọn ngày và giờ hẹn gửi.", "var(--adm-danger)"); return; }
     if (hen && ms < Date.now() + 60000) { bao("Thời điểm hẹn phải ở tương lai (ít nhất 1 phút nữa).", "var(--adm-danger)"); return; }
-    var hoi = hen ? 'Hẹn gửi thông báo "' + td + '" cho: ' + sel.options[sel.selectedIndex].text + "\nvào lúc " + dinhDangGio(ms) + "?\n\nBạn có thể huỷ hẹn trước giờ gửi."
-                  : 'Gửi thông báo "' + td + '" cho: ' + sel.options[sel.selectedIndex].text + "?\n\nThông báo đã gửi tới điện thoại thì không rút lại được.";
+    var hoi = hen ? 'Hẹn gửi thông báo "' + td + '" cho: ' + sel.options[sel.selectedIndex].text + "\r\nvào lúc " + dinhDangGio(ms) + "?\r\n\r\nBạn có thể huỷ hẹn trước giờ gửi."
+                  : 'Gửi thông báo "' + td + '" cho: ' + sel.options[sel.selectedIndex].text + "?\r\n\r\nThông báo đã gửi tới điện thoại thì không rút lại được.";
     if (!confirm(hoi)) return;
     var btn = document.getElementById("tbBtnGui"); btn.disabled = true; bao(hen ? "Đang hẹn giờ..." : "Đang gửi...", "var(--adm-sub)");
     function xong(res) {
@@ -17049,7 +17100,7 @@ var APP_PHIEN_BAN = {
       if (!res || !res.success) { bao((res && res.error) || (hen ? "Hẹn giờ thất bại." : "Gửi thất bại."), "var(--adm-danger)"); return; }
       document.getElementById("tbTieuDe").value = ""; document.getElementById("tbNoiDung").value = ""; admTbDem();
       if (res.henGio) {
-        var canhBao = res.canhBao ? "\n⚠ Chưa cài bộ hẹn giờ tự động nên thông báo chỉ được gửi khi có người mở app sau giờ hẹn. Nhờ người quản lý Apps Script chạy hàm batHenGioThongBao để gửi đúng giờ." : "";
+        var canhBao = res.canhBao ? "\r\n⚠ Chưa cài bộ hẹn giờ tự động nên thông báo chỉ được gửi khi có người mở app sau giờ hẹn. Nhờ người quản lý Apps Script chạy hàm batHenGioThongBao để gửi đúng giờ." : "";
         bao("Đã hẹn gửi lúc " + dinhDangGio(res.gioHen) + "." + canhBao, res.canhBao ? "#ffb800" : "var(--adm-green)");
         var ngay = document.querySelector('input[name="tbKieuGui"][value="ngay"]'); if (ngay) { ngay.checked = true; admTbDoiKieu(); kq.style.color = res.canhBao ? "#ffb800" : "var(--adm-green)"; kq.textContent = "Đã hẹn gửi lúc " + dinhDangGio(res.gioHen) + "." + canhBao; }
       } else {

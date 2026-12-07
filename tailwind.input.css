@@ -1023,3 +1023,91 @@ body.xd-mua-phucsinh .welcome-chip { background:#f9a825; color:#5d3a00; }
 /* dark mode tweaks */
 body.dark-mode .xd-season-label { color:#ce93d8; }
 body.dark-mode .xd-easter-banner { box-shadow:0 6px 18px rgba(0,0,0,.35); }
+/* ==========================================================
+   Holiday themes: Tết Dương Lịch (tettay) & Tết Âm Lịch (tetam)
+   ========================================================== */
+body.xd-mua-tettay { --xd-accent:#1565c0; --xd-accent-strong:#0d47a1; }
+body.xd-mua-tetam { --xd-accent:#d90429; --xd-accent-strong:#b00020; }
+
+/* Header colors */
+body.xd-mua-tettay .header { background:linear-gradient(90deg,#0d47a1 0%,#1565c0 45%,#6a1b9a 100%); }
+body.xd-mua-tettay .desktop-title-bar { background:linear-gradient(90deg,#0d47a1 0%,#1565c0 45%,#6a1b9a 100%) !important; }
+body.xd-mua-tetam .header { background:linear-gradient(90deg,#b00020 0%,#d90429 25%,#ffb300 50%,#d90429 75%,#b00020 100%); }
+body.xd-mua-tetam .desktop-title-bar { background:linear-gradient(90deg,#b00020 0%,#d90429 25%,#ffb300 50%,#d90429 75%,#b00020 100%) !important; }
+body.xd-mua-tettay #main-app > .header, body.xd-mua-tetam #main-app > .header { background-size:100% 100%; }
+
+/* Western New Year */
+.xd-ny { display:flex; align-items:center; gap:10px; position:relative; }
+.xd-ny-banner { display:inline-flex; align-items:center; gap:10px; padding:7px 14px; border-radius:999px; background:linear-gradient(90deg,rgba(13,71,161,.95),rgba(106,27,154,.92)); border:1px solid rgba(255,215,64,.75); box-shadow:0 6px 18px rgba(13,71,161,.28); }
+.xd-ny-year { font:800 16px 'Be Vietnam Pro','Segoe UI',sans-serif; color:#ffd54f; text-shadow:0 0 10px rgba(255,213,79,.55); }
+.xd-ny-text { font:700 13px 'Be Vietnam Pro','Segoe UI',sans-serif; color:#fff; letter-spacing:.4px; }
+.xd-ny-fireworks { position:relative; width:84px; height:44px; flex-shrink:0; }
+.xd-ny-burst { position:absolute; left:var(--x); top:var(--y); width:6px; height:6px; border-radius:50%; background:var(--c); box-shadow:0 0 0 0 var(--c); animation:xdBurst 1.8s ease-out infinite; animation-delay:var(--d); }
+.xd-ny-burst::before, .xd-ny-burst::after { content:""; position:absolute; inset:-2px; border-radius:50%; border:2px solid var(--c); opacity:0; animation:xdBurstRing 1.8s ease-out infinite; animation-delay:var(--d); }
+.xd-ny-burst::after { animation-delay:calc(var(--d) + .25s); }
+@keyframes xdBurst {
+  0% { transform:scale(.4); opacity:0; box-shadow:0 0 0 0 var(--c), 0 0 0 0 var(--c), 0 0 0 0 var(--c), 0 0 0 0 var(--c), 0 0 0 0 var(--c), 0 0 0 0 var(--c); }
+  15% { opacity:1; }
+  100% { transform:scale(1); opacity:0; box-shadow:0 -14px 0 0 var(--c), 12px -7px 0 0 var(--c), 12px 7px 0 0 var(--c), 0 14px 0 0 var(--c), -12px 7px 0 0 var(--c), -12px -7px 0 0 var(--c); }
+}
+@keyframes xdBurstRing { 0% { transform:scale(.2); opacity:.9; } 100% { transform:scale(3.2); opacity:0; } }
+body.xd-mua-tettay #welcome-name { color:#1565c0; }
+body.xd-mua-tettay .welcome-chip { background:#0d47a1; color:#fff; }
+
+/* Lunar New Year (Tết Âm) - extra colorful */
+.xd-tet { display:flex; align-items:center; gap:10px; position:relative; padding:2px 0; }
+.xd-tet-banner { display:flex; align-items:stretch; gap:8px; padding:6px 10px; border-radius:14px; background:linear-gradient(135deg,#b00020 0%,#e53935 30%,#ff6f00 55%,#e53935 75%,#b00020 100%); border:2px solid #ffd54f; box-shadow:0 8px 22px rgba(176,0,32,.35), 0 0 0 2px rgba(255,213,79,.25); position:relative; overflow:hidden; }
+.xd-tet-banner::before { content:""; position:absolute; inset:0; background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 60%); pointer-events:none; }
+.xd-tet-center { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2px 6px; min-width:160px; }
+.xd-tet-text { font:800 16px 'Be Vietnam Pro','Segoe UI',sans-serif; color:#fff8e1; text-shadow:0 2px 4px rgba(0,0,0,.25), 0 0 14px rgba(255,213,79,.45); letter-spacing:.4px; white-space:nowrap; }
+.xd-tet-sub { font:700 10.5px 'Be Vietnam Pro','Segoe UI',sans-serif; color:#ffe082; letter-spacing:1px; text-transform:uppercase; margin-top:2px; white-space:nowrap; }
+.xd-tet-couplet { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; padding:4px 8px; background:linear-gradient(180deg,#d50000,#b71c1c); border:1px solid #ffd54f; border-radius:8px; min-width:28px; box-shadow:inset 0 0 0 1px rgba(255,213,79,.25); }
+.xd-tet-couplet span { font:800 12px 'Be Vietnam Pro','Segoe UI',sans-serif; color:#ffd54f; line-height:1.15; text-shadow:0 1px 2px rgba(0,0,0,.3); }
+.xd-tet-lantern { display:flex; flex-direction:column; align-items:center; width:28px; flex-shrink:0; transform-origin:top center; animation:xdLanternSwing 2.6s ease-in-out infinite alternate; }
+.xd-tet-lantern-r { animation-delay:.4s; }
+.xd-tet-lantern-top { width:14px; height:5px; background:#ffca28; border-radius:2px 2px 0 0; display:block; }
+.xd-tet-lantern-body { width:28px; height:34px; background:radial-gradient(ellipse at 35% 30%, #ff8a80 0%, #e53935 35%, #c62828 100%); border-radius:50% / 40%; display:block; position:relative; box-shadow:0 0 12px rgba(255,82,82,.65), inset 0 0 8px rgba(255,213,79,.35); border:1px solid rgba(255,213,79,.7); }
+.xd-tet-lantern-body::before, .xd-tet-lantern-body::after { content:""; position:absolute; top:3px; bottom:3px; border:1px solid rgba(255,213,79,.55); border-radius:50%; }
+.xd-tet-lantern-body::before { left:7px; right:7px; }
+.xd-tet-lantern-body::after { left:11px; right:11px; }
+.xd-tet-lantern-tassel { width:2px; height:10px; background:#ffd54f; display:block; position:relative; }
+.xd-tet-lantern-tassel::after { content:""; position:absolute; bottom:-5px; left:-3px; width:8px; height:8px; background:#ff6f00; border-radius:50%; box-shadow:0 6px 0 -2px #ffd54f; }
+@keyframes xdLanternSwing { 0% { transform:rotate(-4deg); } 100% { transform:rotate(4deg); } }
+.xd-tet-blossoms { position:absolute; inset:-4px -6px; pointer-events:none; }
+.xd-blossom { position:absolute; left:var(--x); top:var(--y); width:8px; height:8px; background:var(--c); border-radius:50%; box-shadow:10px 0 0 -1px var(--c), -10px 0 0 -1px var(--c), 0 10px 0 -1px var(--c), 0 -10px 0 -1px var(--c), 7px 7px 0 -2px var(--c), -7px 7px 0 -2px var(--c), 7px -7px 0 -2px var(--c), -7px -7px 0 -2px var(--c); opacity:.9; transform:scale(.45); animation:xdBlossom 2.8s ease-in-out infinite; animation-delay:var(--d); }
+.xd-blossom::after { content:""; position:absolute; left:2px; top:2px; width:4px; height:4px; background:#ff6f00; border-radius:50%; }
+@keyframes xdBlossom { 0%,100% { transform:scale(.45) rotate(0deg); opacity:.7; } 50% { transform:scale(.7) rotate(20deg); opacity:1; } }
+body.xd-mua-tetam #welcome-name { color:#d90429; }
+body.xd-mua-tetam .welcome-chip { background:linear-gradient(90deg,#d90429,#ff8f00); color:#fff; }
+
+/* Mobile compact: holiday decor */
+.xd-season-decor-mobile .xd-ny { gap:6px; }
+.xd-season-decor-mobile .xd-ny-fireworks { width:52px; height:34px; }
+.xd-season-decor-mobile .xd-ny-banner { padding:5px 10px; gap:6px; }
+.xd-season-decor-mobile .xd-ny-year { font-size:13px; }
+.xd-season-decor-mobile .xd-ny-text { font-size:10px; }
+.xd-season-decor-mobile .xd-tet { gap:5px; }
+.xd-season-decor-mobile .xd-tet-banner { padding:4px 6px; gap:5px; }
+.xd-season-decor-mobile .xd-tet-center { min-width:0; padding:2px 2px; }
+.xd-season-decor-mobile .xd-tet-text { font-size:11.5px; }
+.xd-season-decor-mobile .xd-tet-sub { display:none; }
+.xd-season-decor-mobile .xd-tet-couplet { padding:3px 5px; min-width:20px; max-width:92px; }
+.xd-season-decor-mobile .xd-tet-couplet span { font-size:8.5px; line-height:1.2; }
+.xd-season-decor-mobile .xd-tet-lantern { width:20px; }
+.xd-season-decor-mobile .xd-tet-lantern-body { width:20px; height:26px; }
+.xd-season-decor-mobile .xd-tet-lantern-top { width:10px; height:4px; }
+.xd-season-decor-mobile .xd-tet-lantern-tassel { height:7px; }
+.xd-season-decor-mobile .xd-blossom { transform:scale(.35); }
+@media (max-width: 420px) {
+  .xd-season-decor-mobile .xd-ny-fireworks { display:none; }
+  .xd-season-decor-mobile .xd-tet-blossoms { display:none; }
+  .xd-season-decor-mobile .xd-tet-text { font-size:10.5px; }
+  .xd-season-decor-mobile .xd-tet-couplet { padding:2px 4px; max-width:84px; }
+  .xd-season-decor-mobile .xd-tet-couplet span { font-size:7.6px; line-height:1.15; }
+}
+@media (max-width: 360px) {
+  .xd-season-decor-mobile .xd-ny-year { font-size:12px; }
+  .xd-season-decor-mobile .xd-ny-text { font-size:9px; }
+  .xd-season-decor-mobile .xd-tet-lantern { display:none; }
+  .xd-season-decor-mobile .xd-tet-couplet { display:none; }
+}
