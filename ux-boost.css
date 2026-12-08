@@ -26,3 +26,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ux-rip, .ux-stagger, .ux-shake, .ux-pop, .ux-skel { animation: none !important; opacity: 1; transform: none; }
 }
+
+/* ===== Chế độ tối: bầu trời sao + sao băng ===== */
+#ux-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: none; }
+body.dark-mode #ux-sky { display: block; }
+body.dark-mode { background: radial-gradient(ellipse at 50% 120%, #0f1a3d 0%, #070b1e 45%, #02030a 100%) fixed; }
+body.dark-mode #main-app, body.dark-mode .page { background: transparent; }

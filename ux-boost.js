@@ -119,6 +119,60 @@
     if (ref && ref.nextSibling) menu.insertBefore(it, ref.nextSibling); else menu.appendChild(it);
   }
 
+  // ---------- Bầu trời sao + sao băng (chỉ khi body.dark-mode) ----------
+  (function () {
+    var cv, ctx, stars = [], meteors = [], raf = 0, nextMeteor = 0, W = 0, H = 0;
+    function tao() {
+      cv = document.createElement("canvas"); cv.id = "ux-sky"; document.body.insertBefore(cv, document.body.firstChild);
+      ctx = cv.getContext("2d");
+    }
+    function co() {
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(W * H / 5500); stars = [];
+      for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .25,
+        a: Math.random() * .7 + .3, f: Math.random() * 2 + .6, p: Math.random() * 6.28 });
+    }
+    function ve(t) {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach(function (s) {
+        var a = reduce ? s.a : s.a * (.55 + .45 * Math.sin(t / 1000 * s.f + s.p));
+        ctx.globalAlpha = a; ctx.fillStyle = s.r > 1.1 ? "#cfe0ff" : "#fff";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
+      });
+      if (!reduce) {
+        if (t > nextMeteor) {
+          var x = Math.random() * W * .9 + W * .1, sp = 9 + Math.random() * 6;
+          meteors.push({ x: x, y: -10, vx: -sp * .75, vy: sp * .6, l: 1 });
+          nextMeteor = t + 1800 + Math.random() * 4200;
+        }
+        meteors = meteors.filter(function (m) {
+          m.x += m.vx; m.y += m.vy; m.l -= .012;
+          if (m.l <= 0 || m.y > H + 40 || m.x < -80) return false;
+          var g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
+          g.addColorStop(0, "rgba(255,255,255," + m.l + ")"); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 6.28); ctx.fill();
+          return true;
+        });
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(ve);
+    }
+    function capNhat() {
+      var toi = document.body.classList.contains("dark-mode");
+      if (toi && !raf) { if (!cv) tao(); co(); meteors = []; nextMeteor = performance.now() + 1200; raf = requestAnimationFrame(ve); }
+      else if (!toi && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else capNhat();
+    });
+    window.addEventListener("resize", function () { if (raf) co(); });
+    function bat() { new MutationObserver(capNhat).observe(document.body, { attributes: true, attributeFilter: ["class"] }); capNhat(); }
+    if (document.body) bat(); else document.addEventListener("DOMContentLoaded", bat);
+  })();
+
   function khoiTao() {
     nutAm(); stagger();
     var n = 0, t = setInterval(function () { // cÃ¡c hÃ m Ä‘Æ°á»£c khai bÃ¡o trong script inline sau khi file nÃ y náº¡p
