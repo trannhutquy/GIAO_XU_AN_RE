@@ -1,5 +1,5 @@
-/* ux-boost.js — tăng tương tác: ripple, hiệu ứng điểm danh.
-   Không đổi DTO/luồng cũ: chỉ bọc (wrap) hàm có sẵn và thêm thẻ vào trang chủ. */
+/* ux-boost.js â€” tÄƒng tÆ°Æ¡ng tÃ¡c: ripple, hiá»‡u á»©ng Ä‘iá»ƒm danh.
+   KhÃ´ng Ä‘á»•i DTO/luá»“ng cÅ©: chá»‰ bá»c (wrap) hÃ m cÃ³ sáºµn vÃ  thÃªm tháº» vÃ o trang chá»§. */
 (function () {
   "use strict";
   var KEY = "xd_ux_v1";
@@ -14,7 +14,7 @@
   if (S.amThanh == null) S.amThanh = true;
   if (!S.ngay) S.ngay = "";
 
-  // ---------- Âm thanh / rung ----------
+  // ---------- Ã‚m thanh / rung ----------
   var ac;
   function tone(freqs, dur) {
     if (!S.amThanh) return;
@@ -34,7 +34,7 @@
   }
   function rung(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 
-  // ---------- Confetti (canvas riêng, tự dọn) ----------
+  // ---------- Confetti (canvas riÃªng, tá»± dá»n) ----------
   function confetti(n) {
     if (reduce) return;
     var c = document.getElementById("ux-fx");
@@ -60,7 +60,7 @@
     })();
   }
 
-  // ---------- Ripple + nhấn ----------
+  // ---------- Ripple + nháº¥n ----------
   document.addEventListener("pointerdown", function (e) {
     var el = e.target.closest && e.target.closest(".nav-item, .func-item, button, .btn, .ux-press");
     if (!el || reduce) return;
@@ -78,7 +78,7 @@
     rung(6);
   }, { passive: true });
 
-  // ---------- Xuất hiện lần lượt cho lưới chức năng ----------
+  // ---------- Xuáº¥t hiá»‡n láº§n lÆ°á»£t cho lÆ°á»›i chá»©c nÄƒng ----------
   function stagger() {
     if (reduce) return;
     document.querySelectorAll("#home .func-item").forEach(function (el, i) {
@@ -87,7 +87,7 @@
     });
   }
 
-  // ---------- Bọc hàm có sẵn (an toàn nếu chưa tồn tại) ----------
+  // ---------- Bá»c hÃ m cÃ³ sáºµn (an toÃ n náº¿u chÆ°a tá»“n táº¡i) ----------
   function wrap(name, fn) {
     var o = window[name];
     if (typeof o !== "function" || o.__ux) return false;
@@ -105,13 +105,13 @@
     return a;
   }
 
-  // ---------- Mục bật/tắt âm trong menu Cài đặt ----------
+  // ---------- Má»¥c báº­t/táº¯t Ã¢m trong menu CÃ i Ä‘áº·t ----------
   function nutAm() {
     var menu = document.getElementById("settingsDropdown");
     if (!menu || document.getElementById("menu-ux-sound")) return;
     var it = document.createElement("div");
     it.id = "menu-ux-sound";
-    function ve() { it.innerHTML = '<i class="fas ' + (S.amThanh ? "fa-volume-high" : "fa-volume-xmark") + '"></i> ' + (S.amThanh ? "Tắt âm thanh phản hồi" : "Bật âm thanh phản hồi"); }
+    function ve() { it.innerHTML = '<i class="fas ' + (S.amThanh ? "fa-volume-high" : "fa-volume-xmark") + '"></i> ' + (S.amThanh ? "Táº¯t Ã¢m thanh pháº£n há»“i" : "Báº­t Ã¢m thanh pháº£n há»“i"); }
     it.addEventListener("click", function () { S.amThanh = !S.amThanh; save(S); ve(); tone([700], .08); });
     ve();
     var dark = menu.querySelector("#menu-dark-label");
@@ -121,9 +121,8 @@
 
   function khoiTao() {
     nutAm(); stagger();
-    var n = 0, t = setInterval(function () { // các hàm được khai báo trong script inline sau khi file này nạp
+    var n = 0, t = setInterval(function () { // cÃ¡c hÃ m Ä‘Æ°á»£c khai bÃ¡o trong script inline sau khi file nÃ y náº¡p
       n++; if (installWraps() || n > 40) { clearInterval(t); }
-      if (document.getElementById("home") && !document.getElementById("ux-quest")) veThe();
     }, 250);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", khoiTao); else khoiTao();
