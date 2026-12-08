@@ -1,12 +1,12 @@
-﻿// Service worker: mÃ¡Â»Å¸ app TÃ¡Â»Â¨C THÃƒÅ’ tÃ¡Â»Â« bÃ¡Â»â„¢ nhÃ¡Â»â€º mÃƒÂ¡y, tÃ¡ÂºÂ£i bÃ¡ÂºÂ£n mÃ¡Â»â€ºi Ã¡Â»Å¸ nÃ¡Â»Ân, bÃƒÂ¡o khi cÃƒÂ³ bÃ¡ÂºÂ£n mÃ¡Â»â€ºi,
+// Service worker: mÃ¡Â»Å¸ app TÃ¡Â»Â¨C THÃƒÅ’ tÃ¡Â»Â« bÃ¡Â»â„¢ nhÃ¡Â»â€º mÃƒÂ¡y, tÃ¡ÂºÂ£i bÃ¡ÂºÂ£n mÃ¡Â»â€ºi Ã¡Â»Å¸ nÃ¡Â»Ân, bÃƒÂ¡o khi cÃƒÂ³ bÃ¡ÂºÂ£n mÃ¡Â»â€ºi,
 // vÃƒÂ  nhÃ¡ÂºÂ­n THÃƒâ€NG BÃƒÂO Ã„ÂÃ¡ÂºÂ¨Y (Firebase Cloud Messaging) kÃ¡Â»Æ’ cÃ¡ÂºÂ£ khi app Ã„â€˜ang Ã„â€˜ÃƒÂ³ng.
-var VERSION = "v93";
+var VERSION = "v94";
 var SHELL = "shell-" + VERSION;
 var STATIC = "static-" + VERSION;
 // P5.3: bá» 3 áº£nh banner (~300 KB) khá»i danh sÃ¡ch cÃ i sáºµn â€” chÃºng náº±m dÆ°á»›i mÃ n
 // hÃ¬nh Ä‘áº§u vÃ  váº«n Ä‘Æ°á»£c tá»± lÆ°u vÃ o cache khi xem (nhÃ¡nh fetch cÃ¹ng origin bÃªn dÆ°á»›i).
 // Nhá» váº­y má»—i láº§n ra báº£n má»›i, bÆ°á»›c cÃ i SW nháº¹ vÃ  nhanh hÆ¡n.
-var SHELL_FILES = ["./", "index.html", "tailwind.css", "config.js", "pv-domain.js", "gas-shim.js", "push.js", "manifest.webmanifest",
+var SHELL_FILES = ["./", "index.html", "tailwind.css", "config.js", "pv-domain.js", "gas-shim.js", "push.js", "ux-boost.js", "ux-boost.css", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/hill-v2.png", "icons/hill-community.png",
   "vendor/jsqr.js", "vendor/qrcode-generator.js"];
 var CDN_HOSTS = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];

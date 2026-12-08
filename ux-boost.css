@@ -1,0 +1,48 @@
+/* ux-boost.css — lớp tương tác bổ sung (ripple, nhấn, xuất hiện lần lượt, gamification) */
+.ux-rip-host { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.ux-rip { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .22;
+  transform: scale(0); animation: uxRip .55s ease-out forwards; }
+@keyframes uxRip { to { transform: scale(1); opacity: 0; } }
+
+.nav-item, .func-item, .ux-press { transition: transform .15s ease, filter .15s ease; }
+.func-item:active, .nav-item:active, .ux-press:active { transform: scale(.94); }
+@media (hover: hover) { .func-item:hover .func-icon { transform: translateY(-2px) scale(1.06); } }
+.func-icon { transition: transform .2s cubic-bezier(.3,1.4,.5,1); }
+
+.ux-stagger { opacity: 0; transform: translateY(10px); animation: uxIn .42s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes uxIn { to { opacity: 1; transform: none; } }
+
+.ux-shake { animation: uxShake .4s ease; }
+@keyframes uxShake { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+.ux-pop { animation: uxPop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes uxPop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+
+.ux-skel { background: linear-gradient(90deg,#eceff1 25%,#f6f8f9 37%,#eceff1 63%); background-size: 400% 100%;
+  animation: uxSkel 1.3s ease infinite; border-radius: 8px; color: transparent !important; }
+@keyframes uxSkel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+#ux-fx { position: fixed; inset: 0; pointer-events: none; z-index: 99999; }
+
+/* Thẻ hành trình */
+.ux-quest { margin: 16px 0; padding: 14px; border-radius: 16px; background: linear-gradient(135deg,#fff8e1,#ffecb3);
+  border: 1px solid #ffe082; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.ux-quest-top { display: flex; align-items: center; gap: 12px; }
+.ux-lvl { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(135deg,#f9a825,#e65100); box-shadow: 0 3px 8px rgba(230,81,0,.35); }
+.ux-quest h4 { margin: 0; font-size: 15px; color: #4e342e; }
+.ux-quest small { color: #6d4c41; }
+.ux-bar { height: 10px; border-radius: 6px; background: rgba(0,0,0,.08); margin-top: 6px; overflow: hidden; }
+.ux-bar > i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg,#ffca28,#ef6c00); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.ux-badges { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.ux-badge { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;
+  background: #fff; border: 2px solid #ffe082; }
+.ux-badge.off { filter: grayscale(1); opacity: .35; }
+.ux-streak { font-weight: 700; color: #e65100; }
+
+#ux-sound-btn { position: fixed; right: 10px; bottom: 90px; z-index: 9000; width: 36px; height: 36px; border-radius: 50%; border: 0;
+  background: rgba(0,0,0,.45); color: #fff; font-size: 15px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-rip, .ux-stagger, .ux-shake, .ux-pop, .ux-skel { animation: none !important; opacity: 1; transform: none; }
+  .ux-bar > i { transition: none; }
+}
