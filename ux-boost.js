@@ -111,7 +111,7 @@
     if (!menu || document.getElementById("menu-ux-sound")) return;
     var it = document.createElement("div");
     it.id = "menu-ux-sound";
-    function ve() { it.innerHTML = '<i class="fas ' + (S.amThanh ? "fa-volume-high" : "fa-volume-xmark") + '"></i> ' + (S.amThanh ? "Táº¯t Ã¢m thanh pháº£n há»“i" : "Báº­t Ã¢m thanh pháº£n há»“i"); }
+    function ve() { it.innerHTML = '<i class="fas ' + (S.amThanh ? "fa-volume-up" : "fa-volume-mute") + '"></i> ' + (S.amThanh ? "Táº¯t Ã¢m thanh pháº£n há»“i" : "Báº­t Ã¢m thanh pháº£n há»“i"); }
     it.addEventListener("click", function () { S.amThanh = !S.amThanh; save(S); ve(); tone([700], .08); });
     ve();
     var dark = menu.querySelector("#menu-dark-label");
