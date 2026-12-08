@@ -159,13 +159,18 @@
     return a;
   }
 
-  // ---------- Nút bật/tắt âm ----------
+  // ---------- Mục bật/tắt âm trong menu Cài đặt ----------
   function nutAm() {
-    var b = document.createElement("button");
-    b.id = "ux-sound-btn"; b.type = "button"; b.setAttribute("aria-label", "Bật/tắt âm thanh phản hồi");
-    function ve() { b.textContent = S.amThanh ? "🔊" : "🔇"; }
-    b.addEventListener("click", function () { S.amThanh = !S.amThanh; save(S); ve(); tone([700], .08); });
-    ve(); document.body.appendChild(b);
+    var menu = document.getElementById("settingsDropdown");
+    if (!menu || document.getElementById("menu-ux-sound")) return;
+    var it = document.createElement("div");
+    it.id = "menu-ux-sound";
+    function ve() { it.innerHTML = '<i class="fas ' + (S.amThanh ? "fa-volume-high" : "fa-volume-xmark") + '"></i> ' + (S.amThanh ? "Tắt âm thanh phản hồi" : "Bật âm thanh phản hồi"); }
+    it.addEventListener("click", function () { S.amThanh = !S.amThanh; save(S); ve(); tone([700], .08); });
+    ve();
+    var dark = menu.querySelector("#menu-dark-label");
+    var ref = dark && dark.parentNode;
+    if (ref && ref.nextSibling) menu.insertBefore(it, ref.nextSibling); else menu.appendChild(it);
   }
 
   function khoiTao() {

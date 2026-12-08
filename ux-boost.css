@@ -39,9 +39,6 @@
 .ux-badge.off { filter: grayscale(1); opacity: .35; }
 .ux-streak { font-weight: 700; color: #e65100; }
 
-#ux-sound-btn { position: fixed; right: 10px; bottom: 90px; z-index: 9000; width: 36px; height: 36px; border-radius: 50%; border: 0;
-  background: rgba(0,0,0,.45); color: #fff; font-size: 15px; cursor: pointer; }
-
 @media (prefers-reduced-motion: reduce) {
   .ux-rip, .ux-stagger, .ux-shake, .ux-pop, .ux-skel { animation: none !important; opacity: 1; transform: none; }
   .ux-bar > i { transition: none; }
