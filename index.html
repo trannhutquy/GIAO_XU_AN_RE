@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
   <title>Xứ Đoàn Thánh Anrê</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#d32f2f">
 
   <!-- PRECONNECT: mở kết nối sớm tới các domain ngoài để trang tải nhanh hơn -->
@@ -2084,6 +2084,191 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
 </style>
   <!-- TAILWIND (phase 0): file tĩnh, prefix tw-, không preflight. Build: build-tailwind.ps1 -->
   <link rel="stylesheet" href="tailwind.css">
+<style id="mobile-ios-ui">
+  /* ===== TỐI ƯU GIAO DIỆN MOBILE & IPHONE (SAFE-AREA / NOTCH / DARK MODE) ===== */
+  html { background-color: #f4f6f9; }
+  html.dark-mode { background-color: #070b1e; }
+
+  /* Trang chủ (#home): khoảng cách tiêu đề, hộp chạy thông báo & tiêu đề mục trên nền tối */
+  .home-hello-title {
+    margin: 2px 0 12px; font-size: 18px; font-weight: 800;
+    letter-spacing: 0.2px; line-height: 1.3; color: #2c3e50;
+  }
+  body.dark-mode .home-hello-title { color: #f1f5f9; }
+
+  .home-marquee-box {
+    background: #ffebee; border: 1px solid #ffcdd2; border-radius: var(--xd-radius-md);
+    padding: 8px 10px; margin-bottom: 16px; display: flex; align-items: center; overflow: hidden;
+  }
+  .home-marquee-tag {
+    background: #ffcdd2; color: #b71c1c; padding: 4px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 800; margin-right: 10px; white-space: nowrap; flex-shrink: 0;
+  }
+  .home-marquee-box .tinkhan-text { color: #881337; }
+  body.dark-mode .home-marquee-box {
+    background: rgba(229, 57, 53, 0.15); border-color: rgba(239, 83, 80, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  body.dark-mode .home-marquee-tag { background: rgba(229, 57, 53, 0.28); color: #ff8a80; }
+  body.dark-mode .home-marquee-box .tinkhan-text { color: #ffd6d6; }
+
+  .home-sec-head { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 12px 0; }
+  .home-sec-title { margin: 0; color: #2c3e50; font-size: 16px; font-weight: 800; }
+  body.dark-mode .home-sec-title { color: #eef1f6; }
+
+  /* Pill "Đang xác thực…" đồng bộ nền tối */
+  body.dark-mode #session-check-pill {
+    background: rgba(31, 34, 42, 0.94); border-color: rgba(255, 255, 255, 0.12);
+    color: #d5d9e0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  body.dark-mode #session-check-pill.loi {
+    background: rgba(74, 24, 24, 0.95); border-color: rgba(239, 83, 80, 0.45); color: #ffb4ab;
+  }
+
+  /* Cấu trúc bên trong .header (HT & GLV) — không dùng transform/filter trên cha của #settingsDropdown */
+  .header .head-user {
+    display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; cursor: pointer;
+  }
+  #glv-app > .header .head-user { cursor: default; }
+  .header .head-avatar-wrap, #head-avatar-frame { margin-right: 0; flex-shrink: 0; }
+  .header .head-meta {
+    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  }
+  .header #head-name, .header #glv-head-name {
+    margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;
+  }
+  .header #head-name-text { display: inline; }
+  .header .head-sub { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .header #head-unit, .header #glv-head-lop {
+    margin: 0; font-size: 11px; font-weight: 500; line-height: 1.25; opacity: 0.9;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .header .head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: 4px; }
+  .header .head-gear-btn {
+    position: relative; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.18);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16.5px; color: #fff; cursor: pointer; padding: 0; flex-shrink: 0;
+    box-sizing: border-box; -webkit-tap-highlight-color: transparent;
+  }
+  .header .head-gear-btn:active > i { transform: rotate(45deg) scale(0.92); }
+  .header .settings-menu { top: 44px; right: 0; }
+
+  /* Mobile & Tablet (< 992px): tràn màu sau tai thỏ iOS, tự căn chiều cao header & safe-area đáy */
+  @media (max-width: 991px) {
+    .header {
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px 14px;
+      gap: 8px;
+    }
+    .header .profile-img { width: 40px; height: 40px; margin-right: 0; }
+    .header .avatar-frame.avatar-frame-gioi::before { inset: -3.5px; }
+    .header .avatar-frame.avatar-frame-tot::before { inset: -2.5px; }
+
+    .header #head-danhhieu.td-badge {
+      white-space: nowrap; flex-shrink: 0;
+      font-size: 10.5px; font-weight: 700; line-height: 1.15;
+      padding: 2.5px 8px 2.5px 6px; margin-top: 0; gap: 3px; border-radius: 999px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 0 0 1.5px rgba(255, 255, 255, 0.78),
+        0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .header #head-danhhieu.td-badge::before { font-size: 9.5px; }
+
+    #xd-net-mobile { margin-right: 0; padding: 4px 5px; }
+    #toast-container { top: calc(12px + env(safe-area-inset-top, 0px)); }
+    .nhacviec-banner { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+
+    .content {
+      padding-top: calc(var(--xd-header-h, calc(62px + env(safe-area-inset-top, 0px))) + 14px);
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav {
+      padding-top: 8px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      border-radius: 22px 22px 0 0;
+    }
+    .bottom-nav .nav-item { padding: 4px 2px 5px; }
+    .bottom-nav .nav-item i { font-size: 19.5px; margin-bottom: 3px; }
+    .bottom-nav .nav-item p { margin: 0; font-size: 11px; font-weight: 600; line-height: 1.2; }
+    .bottom-nav .nav-item.active::after { bottom: -3px; width: 4px; height: 4px; }
+    #nav-pill, #glv-nav-pill {
+      top: 5px;
+      bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+      height: auto;
+    }
+
+    #session-check-pill {
+      left: 14px; right: auto;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 12px; font-size: 11.5px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+
+    .cbot-fab {
+      right: 12px;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      transform: scale(0.84);
+      transform-origin: bottom right;
+    }
+    #pv-fab {
+      right: 15px;
+      bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+      width: 44px; height: 44px; font-size: 17px;
+    }
+
+    .glv-sheet-box { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* Điện thoại (< 640px): thu gọn trang trí mùa phụng vụ để không lấn tên người dùng */
+  @media (max-width: 639px) {
+    .xd-season-decor-mobile { margin: 0 2px 0 0; gap: 4px; }
+    .xd-season-decor-mobile .xd-noel-lights,
+    .xd-season-decor-mobile .xd-advent-wreath,
+    .xd-season-decor-mobile .xd-easter-rays,
+    .xd-season-decor-mobile .xd-easter-cross:last-child,
+    .xd-season-decor-mobile .xd-easter-text,
+    .xd-season-decor-mobile .xd-ny-fireworks,
+    .xd-season-decor-mobile .xd-ny-text,
+    .xd-season-decor-mobile .xd-tet-couplet,
+    .xd-season-decor-mobile .xd-tet-sub,
+    .xd-season-decor-mobile .xd-tet-lantern-r,
+    .xd-season-decor-mobile .xd-tet-blossoms,
+    .xd-season-decor-mobile .xd-tet-banner,
+    .xd-season-decor-mobile .xd-season-label { display: none !important; }
+
+    .xd-season-decor-mobile .xd-noel-tree { width: 24px; height: 30px; }
+    .xd-season-decor-mobile .xd-noel-tree .xd-star { font-size: 10.5px; margin-bottom: -2px; }
+    .xd-season-decor-mobile .xd-noel-tree .xd-tree-body {
+      border-left-width: 10px; border-right-width: 10px; border-bottom-width: 18px;
+      filter: drop-shadow(0 -6px 0 #388e3c); margin-top: -3px;
+    }
+    .xd-season-decor-mobile .xd-noel-tree .xd-tree-trunk { width: 6px; height: 4.5px; }
+
+    .xd-season-decor-mobile .xd-advent-candles { gap: 2px; padding-top: 2px; }
+    .xd-season-decor-mobile .xd-candle { width: 8px; }
+    .xd-season-decor-mobile .xd-wax { width: 7px; height: 16px; }
+    .xd-season-decor-mobile .xd-candle-base { width: 9px; height: 3px; }
+    .xd-season-decor-mobile .xd-flame { width: 6px; height: 10px; }
+
+    .xd-season-decor-mobile .xd-lent-cross { font-size: 18px; color: #f3e5f5; }
+    .xd-season-decor-mobile .xd-easter-banner { padding: 3px 8px; gap: 4px; }
+    .xd-season-decor-mobile .xd-easter-banner::after {
+      content: "Alleluia"; font: 800 9.5px "Be Vietnam Pro", sans-serif; color: #fff;
+    }
+    .xd-season-decor-mobile .xd-ny-banner { padding: 3px 8px; gap: 0; }
+    .xd-season-decor-mobile .xd-ny-year { font-size: 11.5px; }
+
+    .xd-season-decor-mobile .xd-tet-lantern { width: 18px; }
+    .xd-season-decor-mobile .xd-tet-lantern-body { width: 18px; height: 22px; }
+    .xd-season-decor-mobile .xd-tet-lantern-top { width: 9px; height: 3.5px; }
+    .xd-season-decor-mobile .xd-tet-lantern-tassel { height: 6px; }
+  }
+</style>
 <style id="glv-ui-css">
 /* ===== GIAO DIỆN GIÁO LÝ VIÊN: cùng ngôn thiết kế với Huynh Trưởng ===== */
 /* P2 batch 5: base glv-app/nav-pill/sheet/hs/dd/seg/ls/sidebar -> tailwind.input.css (unlayered). */
@@ -2369,23 +2554,27 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
 
     <!-- ===== THANH TRÊN (ĐIỆN THOẠI): ảnh + tên + lớp, giống Huynh Trưởng ===== -->
     <div class="header">
-      <div style="display:flex; align-items:center; flex-grow:1; min-width:0;">
-        <span class="avatar-frame" style="margin-right:15px;">
+      <div class="head-user">
+        <span class="avatar-frame head-avatar-wrap">
           <img id="glv-head-img" src="icons/icon-512.png" class="profile-img" style="margin-right:0;" alt="" decoding="async">
         </span>
-        <div style="min-width:0;">
-          <h3 id="glv-head-name" style="margin:0; font-size:15px;">Giáo Lý Viên</h3>
-          <p id="glv-head-lop" style="margin:0; font-size:11px; opacity:0.8;">Xứ Đoàn Thánh Anrê</p>
+        <div class="head-meta">
+          <h3 id="glv-head-name">Giáo Lý Viên</h3>
+          <div class="head-sub">
+            <p id="glv-head-lop">Xứ Đoàn Thánh Anrê</p>
+          </div>
         </div>
       </div>
-      <div style="font-size:22px; cursor:pointer; position:relative; padding:9px;" onclick="toggleMenuGLV(event)">
-        <i class="fas fa-cog"></i>
-        <div id="glvSettingsDropdown" class="settings-menu">
-          <div onclick="reloadApp()"><i class="fas fa-sync-alt"></i> Làm mới App</div>
-          <div onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Giao diện Tối</div>
-          <div onclick="window.hienGioiThieuPhienBan && window.hienGioiThieuPhienBan(true)"><i class="fas fa-rocket"></i> Bản cập nhật</div>
-          <div onclick="window.XDThongBao && XDThongBao.moLichSu()"><i class="fas fa-bullhorn"></i> Thông báo chung</div>
-          <div onclick="logoutGLV()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</div>
+      <div class="head-actions">
+        <div class="head-gear-btn" onclick="toggleMenuGLV(event)">
+          <i class="fas fa-cog"></i>
+          <div id="glvSettingsDropdown" class="settings-menu">
+            <div onclick="reloadApp()"><i class="fas fa-sync-alt"></i> Làm mới App</div>
+            <div onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Giao diện Tối</div>
+            <div onclick="window.hienGioiThieuPhienBan && window.hienGioiThieuPhienBan(true)"><i class="fas fa-rocket"></i> Bản cập nhật</div>
+            <div onclick="window.XDThongBao && XDThongBao.moLichSu()"><i class="fas fa-bullhorn"></i> Thông báo chung</div>
+            <div onclick="logoutGLV()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</div>
+          </div>
         </div>
       </div>
     </div>
@@ -2634,31 +2823,33 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       </div>
     </div>
     <div class="header">
-      <div style="display: flex; align-items: center; flex-grow: 1; cursor: pointer;" onclick="showPage('profile-page', document.getElementById('navCaNhan'))">
-        <span id="head-avatar-frame" class="avatar-frame">
+      <div class="head-user" onclick="showPage('profile-page', document.getElementById('navCaNhan'))">
+        <span id="head-avatar-frame" class="avatar-frame head-avatar-wrap">
           <img id="head-img" src="icons/icon-512.png" class="profile-img" onclick="triggerAvatarUpload(event)" style="position: relative;" title="Bấm để đổi ảnh" decoding="async">
           <span class="avatar-sparkle avatar-sparkle-1"></span>
           <span class="avatar-sparkle avatar-sparkle-2"></span>
           <span class="avatar-sparkle avatar-sparkle-3"></span>
         </span>
-        <div>
-          <h3 id="head-name" style="margin: 0; font-size: 15px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div class="head-meta">
+          <h3 id="head-name">
             <span id="head-name-text">Đang tải...</span>
-            <span id="head-danhhieu" class="td-badge" style="display:none; font-size: 11.5px; padding:3px 9px 3px 7px; margin-top:0;"></span>
           </h3>
-          <!-- 11px: đơn vị trong thanh chào laptop, đã đo không tràn. -->
-          <p id="head-unit" style="margin: 0; font-size: 11px; opacity: 0.8;">Thành viên</p>
+          <div class="head-sub">
+            <p id="head-unit">Thành viên</p>
+            <span id="head-danhhieu" class="td-badge" style="display:none;"></span>
+          </div>
         </div>
       </div>
 
-      <div class="xd-season-decor xd-season-decor-mobile" data-base="xd-season-decor xd-season-decor-mobile" style="display:none;" aria-hidden="true"></div>
-      <!-- Chỉ báo mạng nhỏ, nằm ngay bên trái nút Cài đặt -->
-      <div class="xd-net" id="xd-net-mobile" data-level="0" title="Đang kiểm tra mạng…">
-        <i class="fas fa-wifi xd-net-icon"></i><span class="xd-net-bars"><i></i><i></i><i></i></span>
-      </div>
-      <div style="font-size: 22px; cursor: pointer; position:relative; padding: 5px;" onclick="toggleMenu(event)">
-        <i class="fas fa-cog"></i>
-        <div id="settingsDropdown" class="settings-menu">
+      <div class="head-actions">
+        <div class="xd-season-decor xd-season-decor-mobile" data-base="xd-season-decor xd-season-decor-mobile" style="display:none;" aria-hidden="true"></div>
+        <!-- Chỉ báo mạng nhỏ, nằm ngay bên trái nút Cài đặt -->
+        <div class="xd-net" id="xd-net-mobile" data-level="0" title="Đang kiểm tra mạng…">
+          <i class="fas fa-wifi xd-net-icon"></i><span class="xd-net-bars"><i></i><i></i><i></i></span>
+        </div>
+        <div class="head-gear-btn" onclick="toggleMenu(event)">
+          <i class="fas fa-cog"></i>
+          <div id="settingsDropdown" class="settings-menu">
           <div onclick="reloadApp()"><i class="fas fa-sync-alt"></i> Làm mới App</div>
           <div onclick="openPasswordModal()"><i class="fas fa-key"></i> Đổi mật khẩu</div>
           <div onclick="toggleDarkMode()"><i id="menu-dark-icon" class="fas fa-moon"></i> <span id="menu-dark-label">Giao diện Tối</span></div>
@@ -2685,6 +2876,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           <div id="menu-diem-danh" class="settings-item-chuyen-sidebar" onclick="openDiemDanhBuoi()" style="display:none;"><i class="fas fa-qrcode"></i> Điểm danh buổi</div>
           <div class="settings-item-chuyen-sidebar" onclick="openKhanCap()"><i class="fas fa-triangle-exclamation"></i> Điểm danh khẩn cấp</div>
           <div id="menu-bao-tri" class="settings-item-chuyen-sidebar" onclick="openBaoTriModal()" style="display:none;"><i class="fas fa-triangle-exclamation"></i> Bảo trì ứng dụng</div>
+          </div>
         </div>
       </div>
     </div>
@@ -2726,10 +2918,10 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       </div>
 
       <div id="home" class="page active">
-        <h2 style="margin-bottom:15px;">XIN CHÀO QUÝ TRƯỞNG !</h2>
+        <h2 class="home-hello-title">XIN CHÀO QUÝ TRƯỞNG !</h2>
         
-        <div style="background:#ffcdd2; border:1px solid #ffcdd2; border-radius: var(--xd-radius-sm); padding:10px; margin-bottom:15px; display:flex; align-items:center; overflow:hidden;">
-          <div style="background:#ffcdd2; color:#b71c1c; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:bold; margin-right:10px; white-space:nowrap; flex-shrink:0;"><i class="fas fa-bullhorn"></i> THÔNG TIN</div>
+        <div class="home-marquee-box">
+          <div class="home-marquee-tag"><i class="fas fa-bullhorn"></i> THÔNG TIN</div>
           <div class="tinkhan-track"><span id="app-marquee-text" class="tinkhan-text">Đang tải thông báo...</span></div>
         </div>
 
@@ -2739,8 +2931,8 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
              Báo cáo, Duyệt phép) và menu Cài đặt (nút "Tất cả" mở lại đúng
              menu Cài đặt hiện có qua toggleMenu(event), không đổi logic cũ).
              ========================================== -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin: 2px 0 12px 0;">
-          <h3 style="margin:0; color:#2c3e50; font-size:16px;">Chức năng</h3>
+        <div class="home-sec-head">
+          <h3 class="home-sec-title">Chức năng</h3>
         </div>
         <div class="func-grid">
           <div class="func-item" onclick="showPage('work-page', null)">
@@ -4256,13 +4448,17 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     // hàm riêng, để lúc mở app có thể vẽ NGAY từ hồ sơ đã lưu rồi mới xác thực
     // phiên ở nền. Nội dung/điều kiện y hệt bản cũ.
     function _apDungThongTinCaNhan(p, u) {
+      var prevMa = currentUserMa;
       currentUserMa = u; currentUserToken = p.token; currentUserUnit = p.unit;
       currentUserIsAdmin = p.isAdmin; currentUserIsSuperAdmin = !!p.isSuperAdmin;
       currentUserFullname = p.name;
       var ten = p.name || "Huynh Trưởng";
       var dat = function (id, v) { var e = document.getElementById(id); if (e) e.innerText = v; };
       dat("head-name-text", ten);
-      dat("head-unit", p.unit || "");
+      dat("head-unit", p.unit || "Thành viên");
+      var oldBadge = document.getElementById("head-danhhieu");
+      if (oldBadge && prevMa && prevMa !== u) oldBadge.style.display = "none";
+      if (typeof dongBoPhuDeHeader === "function") dongBoPhuDeHeader();
       // P5.1: chuẩn hoá NGAY (ảnh Drive -> thumbnail) để không tải link chậm trước.
       var userAvatar = window.chuanHoaAnh ? window.chuanHoaAnh(p.image) : (p.image || ANH_LOGO_MAC_DINH);
       var hi = document.getElementById("head-img"); if (hi) hi.src = userAvatar;
@@ -4584,10 +4780,14 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
 
           document.getElementById("login-screen").style.display = "none";
           document.getElementById("glv-app").style.display = "block";
+          if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
           document.getElementById("user").value = "";
           document.getElementById("pass").value = "";
           document.getElementById("error").innerText = "";
-          setTimeout(glvCapNhatPill, 60);
+          setTimeout(function () {
+            glvCapNhatPill();
+            if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
+          }, 60);
           setTimeout(function() { window.XDThongBao && XDThongBao.kiemTra(); }, 1500);
           setTimeout(function() { window.hienGioiThieuPhienBan && window.hienGioiThieuPhienBan(); }, 500);
     }
@@ -5525,11 +5725,13 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     function hienAppShell() {
       var el = document.getElementById("main-app");
       if (el) el.style.display = "block";
+      if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
       if (daHienAppShell) return;
       daHienAppShell = true;
       setTimeout(function() {
         var activeNav = document.querySelector('.nav-item.active');
         if (activeNav) updateNavPill(activeNav);
+        if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
       }, 50);
     }
     var daChayConfirmEntry = false;
@@ -6711,6 +6913,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     function xdApDungTuyChinh() {
       var p = xdDocTuyChinh();
       document.body.classList.toggle("dark-mode", !!p.dark);
+      document.documentElement.classList.toggle("dark-mode", !!p.dark);
       document.body.classList.toggle("xd-compact", !!p.compact);
       var mua = (p.seasonTheme !== false) ? xdMuaPhungVuHienTai() : "thuongnien";
       var lehoi = (p.seasonTheme !== false) ? xdLeHoiHienTai() : null;
@@ -7314,6 +7517,57 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         .thiDuaLayDiemCuaToi(currentUserToken);
     }
 
+    // Ẩn nhãn chung "Huynh Trưởng" / "Thành viên" khi đã có huy hiệu danh hiệu trên header
+    // để không bị lặp chữ 2 lần; vẫn giữ nguyên nếu là tên ngành/đơn vị cụ thể hoặc chưa có danh hiệu.
+    function dongBoPhuDeHeader() {
+      var unitEl = document.getElementById("head-unit");
+      var badgeEl = document.getElementById("head-danhhieu");
+      if (!unitEl) return;
+      var coDanhHieu = !!(badgeEl && badgeEl.style.display !== "none" && (badgeEl.textContent || "").trim());
+      var u = String(currentUserUnit || unitEl.textContent || "").trim();
+      var laChung = !u || /^(huynh\s*trưởng|thành\s*viên)$/i.test(u);
+      unitEl.style.display = (coDanhHieu && laChung) ? "none" : "";
+      if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
+    }
+
+    // Tự động đo chiều cao thực tế của .header đang hiển thị trên mobile (< 992px)
+    // (kể cả safe-area-inset-top tai thỏ / Dynamic Island) và gán --xd-header-h để .content không bao giờ bị đè.
+    (function () {
+      function syncHeaderHeight() {
+        var root = document.documentElement;
+        if (window.innerWidth >= 992) {
+          root.style.removeProperty("--xd-header-h");
+          return;
+        }
+        var mainApp = document.getElementById("main-app");
+        var glvApp = document.getElementById("glv-app");
+        var hdr = null;
+        if (mainApp && mainApp.style.display !== "none" && getComputedStyle(mainApp).display !== "none") {
+          hdr = mainApp.querySelector(":scope > .header");
+        } else if (glvApp && glvApp.style.display !== "none" && getComputedStyle(glvApp).display !== "none") {
+          hdr = glvApp.querySelector(":scope > .header");
+        }
+        if (hdr && hdr.offsetHeight > 0) {
+          root.style.setProperty("--xd-header-h", hdr.offsetHeight + "px");
+        }
+      }
+      window.xdDongBoChieuCaoHeader = syncHeaderHeight;
+      window.addEventListener("resize", syncHeaderHeight);
+      window.addEventListener("orientationchange", function () { setTimeout(syncHeaderHeight, 80); });
+      function initObserver() {
+        syncHeaderHeight();
+        if (typeof ResizeObserver !== "undefined") {
+          var ro = new ResizeObserver(syncHeaderHeight);
+          var h1 = document.querySelector("#main-app > .header");
+          var h2 = document.querySelector("#glv-app > .header");
+          if (h1) ro.observe(h1);
+          if (h2) ro.observe(h2);
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initObserver);
+      else initObserver();
+    })();
+
     // Vẽ huy hiệu danh hiệu thi đua cạnh tên ở header.
     function veDanhHieu(res) {
           var badge = document.getElementById("head-danhhieu");
@@ -7327,6 +7581,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           } else {
             badge.style.display = "none";
           }
+          dongBoPhuDeHeader();
           capNhatKhungAvatarTheoDanhHieu(danhHieu);
     }
 
