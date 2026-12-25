@@ -201,6 +201,18 @@
   var SQL_READ = { admGiaoLyLayDuLieu: 1, glvLayTienDo: 1 };
   function sqlCheDo() { return String(window.SQL_CHE_DO || "off").toLowerCase(); }
 
+  // Xác định origin cho /api/sql và /api/gas:
+  // - Trên Vercel (*.vercel.app hoặc domain riêng có backend): giữ nguyên location.origin (same-origin nhanh nhất).
+  // - Trên GitHub Pages (*.github.io), localhost/127.0.0.1 hoặc file:: trỏ về window.API_BASE_URL (Vercel production).
+  function apiOrigin() {
+    var fallback = String(window.API_BASE_URL || "").trim().replace(/\/+$/, "");
+    if (typeof location === "undefined" || !/^https?:$/.test(location.protocol)) return fallback;
+    var h = String(location.hostname || "").toLowerCase();
+    var laTinh = h === "localhost" || h === "127.0.0.1" || h === "[::1]" || /\.github\.io$/.test(h);
+    if (laTinh) return fallback || location.origin;
+    return location.origin;
+  }
+
   function sendGas(fn, args, onOk, onErr, attempt) {
     var url = window.GAS_URL;
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -252,7 +264,9 @@
       if (laDoc) return sendGas(fn, args, onOk, onErr, attempt);
       onErr(err);
     }
-    fetch(location.origin + "/api/sql", {
+    var base = apiOrigin();
+    if (!base) return quayVeGas(new Error("Chưa cấu hình API_BASE_URL"));
+    fetch(base + "/api/sql", {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ fn: fn, args: args }),
@@ -277,7 +291,8 @@
       return sendSql(fn, args, onOk, onErr, attempt);
     }
     var khongThamSo = !args || args.length === 0;
-    if (!EDGE[fn] || !khongThamSo || !/^https?:$/.test(location.protocol)) {
+    var base = apiOrigin();
+    if (!EDGE[fn] || !khongThamSo || !base) {
       return sendGas(fn, args, onOk, onErr, attempt);
     }
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -286,7 +301,7 @@
       if (timer) clearTimeout(timer);
       sendGas(fn, args, onOk, onErr, attempt);
     }
-    fetch(location.origin + "/api/gas?fn=" + encodeURIComponent(fn), {
+    fetch(base + "/api/gas?fn=" + encodeURIComponent(fn), {
       method: "GET",
       redirect: "follow",
       signal: ctrl ? ctrl.signal : undefined

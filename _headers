@@ -9,3 +9,15 @@
   Cache-Control: no-cache
 /gas-shim.js
   Cache-Control: no-cache
+/push.js
+  Cache-Control: no-cache
+/push-config.js
+  Cache-Control: no-cache
+/pv-domain.js
+  Cache-Control: no-cache
+/ux-boost.js
+  Cache-Control: no-cache
+/ux-boost.css
+  Cache-Control: no-cache
+/tailwind.css
+  Cache-Control: no-cache

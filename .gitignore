@@ -1,6 +1,11 @@
 # File seed chứa dữ liệu nội bộ của đoàn → không đẩy lên GitHub
 sql/giao_ly_seed.sql
 
-# Key / biến môi trường (nếu có file local)
+# Key / biến môi trường / thông tin xác thực nhạy cảm (nếu có file local)
 .env
 .env.*
+*firebase-adminsdk*.json
+*service-account*.json
+*DATABASE*.txt
+*.pem
+*.key

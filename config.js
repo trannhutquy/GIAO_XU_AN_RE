@@ -1,6 +1,9 @@
 // DÁN URL "Web app" của Apps Script vào đây (kết thúc bằng /exec)
 window.GAS_URL = "https://script.google.com/macros/s/AKfycbxgKaYg-5fBvx1r4_pU4316aCe-tBWVGNL4VBVQgyotsahs3AQ6Ou6ck9k4IhQV2k2G/exec";
 
+// Máy chủ Vercel chứa /api/sql và /api/gas — dùng khi mở app từ GitHub Pages hoặc localhost preview.
+window.API_BASE_URL = "https://giao-xu-an-re.vercel.app";
+
 // ============================================================================
 //  CÔNG TẮC BACKEND SQL (chế độ hybrid)
 // ----------------------------------------------------------------------------

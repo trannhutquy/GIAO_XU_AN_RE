@@ -1,24 +1,24 @@
-// Service worker: mÃ¡Â»Å¸ app TÃ¡Â»Â¨C THÃƒÅ’ tÃ¡Â»Â« bÃ¡Â»â„¢ nhÃ¡Â»â€º mÃƒÂ¡y, tÃ¡ÂºÂ£i bÃ¡ÂºÂ£n mÃ¡Â»â€ºi Ã¡Â»Å¸ nÃ¡Â»Ân, bÃƒÂ¡o khi cÃƒÂ³ bÃ¡ÂºÂ£n mÃ¡Â»â€ºi,
-// vÃƒÂ  nhÃ¡ÂºÂ­n THÃƒâ€NG BÃƒÂO Ã„ÂÃ¡ÂºÂ¨Y (Firebase Cloud Messaging) kÃ¡Â»Æ’ cÃ¡ÂºÂ£ khi app Ã„â€˜ang Ã„â€˜ÃƒÂ³ng.
-var VERSION = "v99";
+// Service worker: mở app TỨC THÌ từ bộ nhớ máy, tải bản mới ở nền, báo khi có bản mới,
+// và nhận THÔNG BÁO ĐẨY (Firebase Cloud Messaging) kể cả khi app đang đóng.
+var VERSION = "v100";
 var SHELL = "shell-" + VERSION;
 var STATIC = "static-" + VERSION;
-// P5.3: bá» 3 áº£nh banner (~300 KB) khá»i danh sÃ¡ch cÃ i sáºµn â€” chÃºng náº±m dÆ°á»›i mÃ n
-// hÃ¬nh Ä‘áº§u vÃ  váº«n Ä‘Æ°á»£c tá»± lÆ°u vÃ o cache khi xem (nhÃ¡nh fetch cÃ¹ng origin bÃªn dÆ°á»›i).
-// Nhá» váº­y má»—i láº§n ra báº£n má»›i, bÆ°á»›c cÃ i SW nháº¹ vÃ  nhanh hÆ¡n.
-var SHELL_FILES = ["./", "index.html", "tailwind.css", "config.js", "pv-domain.js", "gas-shim.js", "push.js", "ux-boost.js", "ux-boost.css", "manifest.webmanifest",
+// P5.3: bỏ 3 ảnh banner (~300 KB) khỏi danh sách cài sẵn — chúng nằm dưới màn
+// hình đầu và vẫn được tự lưu vào cache khi xem (nhánh fetch cùng origin bên dưới).
+// Nhờ vậy mỗi lần ra bản mới, bước cài SW nhẹ và nhanh hơn.
+var SHELL_FILES = ["./", "index.html", "tailwind.css", "config.js", "pv-domain.js", "gas-shim.js", "push-config.js", "push.js", "ux-boost.js", "ux-boost.css", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/hill-v2.png", "icons/hill-community.png",
   "vendor/jsqr.js", "vendor/qrcode-generator.js"];
 var CDN_HOSTS = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];
 var daBao = false;
 
-// ---------- ThÃƒÂ´ng bÃƒÂ¡o Ã„â€˜Ã¡ÂºÂ©y ----------
-// importScripts lÃ¡Â»â€”i (chÃ†Â°a cÃƒÂ³ file cÃ¡ÂºÂ¥u hÃƒÂ¬nh / mÃ¡ÂºÂ¥t mÃ¡ÂºÂ¡ng lÃƒÂºc cÃƒÂ i) thÃƒÂ¬ bÃ¡Â»Â qua, phÃ¡ÂºÂ§n cÃƒÂ²n lÃ¡ÂºÂ¡i cÃ¡Â»Â§a app vÃ¡ÂºÂ«n chÃ¡ÂºÂ¡y.
+// ---------- Thông báo đẩy ----------
+// importScripts lỗi (chưa có file cấu hình / mất mạng lúc cài) thì bỏ qua, phần còn lại của app vẫn chạy.
 try { importScripts("push-config.js", "firebase-app-compat.js", "firebase-messaging-compat.js"); } catch (e) {}
 
 function hienThongBao(d) {
   d = d || {};
-  return self.registration.showNotification(d.title || "XÃ¡Â»Â© Ã„ÂoÃƒÂ n", {
+  return self.registration.showNotification(d.title || "Xứ Đoàn", {
     body: d.body || "",
     icon: "icons/icon-192.png",
     badge: "icons/icon-192.png",
@@ -32,7 +32,7 @@ try {
   var c = self.FIREBASE_CONFIG;
   if (self.firebase && c && c.apiKey && !/DAN_VAO/i.test(JSON.stringify(c))) {
     firebase.initializeApp(c);
-    // Tin gÃ¡Â»Â­i dÃ¡ÂºÂ¡ng "data": tÃ¡Â»Â± hiÃ¡Â»Æ’n thÃ¡Â»â€¹ Ã¡Â»Å¸ Ã„â€˜ÃƒÂ¢y khi khÃƒÂ´ng cÃƒÂ³ cÃ¡Â»Â­a sÃ¡Â»â€¢ app nÃƒÂ o Ã„â€˜ang Ã„â€˜Ã†Â°Ã¡Â»Â£c nhÃƒÂ¬n
+    // Tin gửi dạng "data": tự hiển thị ở đây khi không có cửa sổ app nào đang được nhìn
     firebase.messaging().onBackgroundMessage(function (payload) { return hienThongBao((payload && payload.data) || {}); });
   }
 } catch (e) {}
@@ -48,21 +48,21 @@ self.addEventListener("notificationclick", function (e) {
   }));
 });
 
-// ---------- Cache / cÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t ----------
-// BÃ¡ÂºÂ£n mÃ¡Â»â€ºi cÃƒÂ i xong sÃ¡ÂºÂ½ Ã¡Â»Å¾ TRÃ¡ÂºÂ NG THÃƒÂI CHÃ¡Â»Å“, khÃƒÂ´ng tÃ¡Â»Â± chiÃ¡ÂºÂ¿m quyÃ¡Â»Ân: app hiÃ¡Â»â€¡n thÃ¡ÂºÂ» nhÃ¡ÂºÂ¯c,
-// ngÃ†Â°Ã¡Â»Âi dÃƒÂ¹ng bÃ¡ÂºÂ¥m "CÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t ngay" thÃƒÂ¬ gÃ¡Â»Â­i SKIP_WAITING -> kÃƒÂ­ch hoÃ¡ÂºÂ¡t -> trang tÃ¡Â»Â± tÃ¡ÂºÂ£i lÃ¡ÂºÂ¡i.
+// ---------- Cache / cập nhật ----------
+// Bản mới cài xong sẽ Ở TRẠNG THÁI CHỜ, không tự chiếm quyền: app hiện thẻ nhắc,
+// người dùng bấm "Cập nhật ngay" thì gửi SKIP_WAITING -> kích hoạt -> trang tự tải lại.
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {
     return c.addAll(SHELL_FILES);
   }).then(function () {
-    // BÃƒÂ¡o cho trang Ã„â€˜ang mÃ¡Â»Å¸ biÃ¡ÂºÂ¿t Ã„â€˜ÃƒÂ£ cÃƒÂ³ bÃ¡ÂºÂ£n mÃ¡Â»â€ºi (kÃ¡Â»Æ’ cÃ¡ÂºÂ£ khi trang bÃ¡Â»Â lÃ¡Â»Â¡ sÃ¡Â»Â± kiÃ¡Â»â€¡n updatefound)
+    // Báo cho trang đang mở biết đã có bản mới (kể cả khi trang bỏ lỡ sự kiện updatefound)
     return self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
       cs.forEach(function (c) { c.postMessage({ type: "update-ready" }); });
     });
   }));
 });
 
-// Trang gÃ¡Â»Âi khi ngÃ†Â°Ã¡Â»Âi dÃƒÂ¹ng bÃ¡ÂºÂ¥m "CÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t ngay"
+// Trang gọi khi người dùng bấm "Cập nhật ngay"
 self.addEventListener("message", function (e) {
   if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
@@ -85,13 +85,13 @@ function baoCoBanMoi() {
 
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
-  if (req.method !== "GET") return;                       // POST tÃ¡Â»â€ºi Apps Script: khÃƒÂ´ng Ã„â€˜Ã¡Â»Â¥ng vÃƒÂ o
+  if (req.method !== "GET") return;                       // POST tới Apps Script / SQL: không đụng vào
   if (url.hostname.indexOf("google.com") !== -1 && url.pathname.indexOf("/macros/") === 0) return;
-  // LÃ¡Â»â€ºp Ã„â€˜Ã¡Â»â€¡m /api/gas: luÃƒÂ´n ra mÃ¡ÂºÂ¡ng, KHÃƒâ€NG lÃ†Â°u vÃƒÂ o cache cÃ¡Â»Â§a app (cÃ¡ÂºÂ§n dÃ¡Â»Â¯ liÃ¡Â»â€¡u tÃ†Â°Ã†Â¡i)
-  if (url.origin === location.origin && url.pathname.indexOf("/api/") === 0) return;
+  // Lớp đệm /api/*: luôn ra mạng, KHÔNG lưu vào cache của app (cần dữ liệu tươi)
+  if (url.pathname.indexOf("/api/") === 0) return;
 
-  if (url.origin === location.origin) {                   // file cÃ¡Â»Â§a app: trÃ¡ÂºÂ£ bÃ¡ÂºÂ£n cache NGAY, cÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t ngÃ¡ÂºÂ§m
-    // MÃ¡Â»Å¸ app tÃ¡Â»Â« thÃƒÂ´ng bÃƒÂ¡o cÃƒÂ³ dÃ¡ÂºÂ¡ng index.html?mo=don -> dÃƒÂ¹ng chung 1 bÃ¡ÂºÂ£n cache vÃ¡Â»â€ºi index.html
+  if (url.origin === location.origin) {                   // file của app: trả bản cache NGAY, cập nhật ngầm
+    // Mở app từ thông báo có dạng index.html?mo=don -> dùng chung 1 bản cache với index.html
     var key = (req.mode === "navigate" && url.search) ? new Request(url.origin + url.pathname) : req;
     e.respondWith(caches.open(SHELL).then(function (cache) {
       return cache.match(key).then(function (hit) {
@@ -109,7 +109,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  if (CDN_HOSTS.indexOf(url.hostname) !== -1) {           // thÃ†Â° viÃ¡Â»â€¡n/font: cache trÃ†Â°Ã¡Â»â€ºc, cÃ¡ÂºÂ­p nhÃ¡ÂºÂ­t ngÃ¡ÂºÂ§m
+  if (CDN_HOSTS.indexOf(url.hostname) !== -1) {           // thư viện/font: cache trước, cập nhật ngầm
     e.respondWith(caches.match(req).then(function (hit) {
       var net = fetch(req).then(function (res) {
         if (res && (res.ok || res.type === "opaque")) {
