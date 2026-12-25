@@ -1,6 +1,6 @@
 // Service worker: mở app TỨC THÌ từ bộ nhớ máy, tải bản mới ở nền, báo khi có bản mới,
 // và nhận THÔNG BÁO ĐẨY (Firebase Cloud Messaging) kể cả khi app đang đóng.
-var VERSION = "v101";
+var VERSION = "v102";
 var SHELL = "shell-" + VERSION;
 var STATIC = "static-" + VERSION;
 // P5.3: bỏ 3 ảnh banner (~300 KB) khỏi danh sách cài sẵn — chúng nằm dưới màn
@@ -89,6 +89,9 @@ self.addEventListener("fetch", function (e) {
   if (url.hostname.indexOf("google.com") !== -1 && url.pathname.indexOf("/macros/") === 0) return;
   // Lớp đệm /api/*: luôn ra mạng, KHÔNG lưu vào cache của app (cần dữ liệu tươi)
   if (url.pathname.indexOf("/api/") === 0) return;
+  // Bỏ qua Range request và file âm thanh (iOS Safari phát MP3 qua HTTP 206 Partial Content)
+  if (req.headers.get("range")) return;
+  if (url.pathname.indexOf("/audio/") >= 0 || /\.(mp3|m4a|wav|ogg|aac)$/i.test(url.pathname)) return;
 
   if (url.origin === location.origin) {                   // file của app: trả bản cache NGAY, cập nhật ngầm
     // Mở app từ thông báo có dạng index.html?mo=don -> dùng chung 1 bản cache với index.html
@@ -96,7 +99,7 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(caches.open(SHELL).then(function (cache) {
       return cache.match(key).then(function (hit) {
         var net = fetch(req).then(function (res) {
-          if (res && res.ok) {
+          if (res && res.status === 200) {
             var cu = dau(hit), moi = dau(res);
             cache.put(key, res.clone());
             if (hit && cu && moi && cu !== moi) baoCoBanMoi();

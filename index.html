@@ -2268,6 +2268,64 @@ body.dark-mode .lock-notice { background:rgba(229,57,53,.14); border-color:rgba(
     .xd-season-decor-mobile .xd-tet-lantern-top { width: 9px; height: 3.5px; }
     .xd-season-decor-mobile .xd-tet-lantern-tassel { height: 6px; }
   }
+
+  /* ===== NÚT BẬT/TẮT NHẠC NỀN THEO MÙA (MOBILE HEADER & DESKTOP SIDEBAR) ===== */
+  .head-music-btn {
+    position: relative; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.22);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13.5px; color: #fff; cursor: pointer; padding: 0; flex-shrink: 0;
+    box-sizing: border-box; -webkit-tap-highlight-color: transparent;
+  }
+  .head-music-btn.is-playing {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.48);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
+  }
+  .head-music-btn.is-playing > i { animation: xdMusicPulse 1.8s ease-in-out infinite; }
+  .head-music-btn.is-muted {
+    opacity: 0.62;
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .head-music-btn.is-muted::after,
+  .desktop-music-btn.is-muted::after {
+    content: ""; position: absolute; width: 18px; height: 2px; border-radius: 2px;
+    background: currentColor; transform: rotate(-42deg); pointer-events: none;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+
+  .desktop-music-btn {
+    position: relative; width: 40px; height: 40px; min-height: 40px; flex-shrink: 0;
+    border-radius: var(--xd-radius-md); border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff; color: #2c3e50; font-size: 14px; cursor: pointer; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); box-sizing: border-box;
+  }
+  .desktop-music-btn.is-playing {
+    color: var(--xd-accent, #d32f2f);
+    border-color: rgba(211, 47, 47, 0.35);
+  }
+  .desktop-music-btn.is-playing > i { animation: xdMusicPulse 1.8s ease-in-out infinite; }
+  .desktop-music-btn.is-muted { opacity: 0.62; }
+  body.dark-mode .desktop-music-btn {
+    background: #26272c; border-color: #3a3b42; color: #e1e3e6;
+  }
+  body.dark-mode .desktop-music-btn.is-playing {
+    color: #ff8a80; border-color: rgba(255, 138, 128, 0.4);
+  }
+  .glv-side-bottom-row {
+    margin-top: auto; display: flex; align-items: center; gap: 8px; width: 100%;
+  }
+  .glv-side-bottom-row .glv-side-settings { margin-top: 0; flex: 1; min-width: 0; }
+
+  @keyframes xdMusicPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    35% { transform: scale(1.12) rotate(-7deg); }
+    70% { transform: scale(1.06) rotate(6deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .head-music-btn.is-playing > i, .desktop-music-btn.is-playing > i { animation: none !important; }
+  }
 </style>
 <style id="glv-ui-css">
 /* ===== GIAO DIỆN GIÁO LÝ VIÊN: cùng ngôn thiết kế với Huynh Trưởng ===== */
@@ -2549,7 +2607,10 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         <button id="glv-side-diemdanh" class="desktop-footerbar-btn tw-nav-btn" onclick="glvChuyenTab('diemdanh')"><i class="fas fa-qrcode"></i> ĐIỂM DANH</button>
         <button id="glv-side-tiendo" class="desktop-footerbar-btn tw-nav-btn" onclick="glvChuyenTab('tiendo')"><i class="fas fa-book-open"></i> TIẾN ĐỘ</button>
       </div>
-      <button class="desktop-settings-btn tw-side-settings-btn glv-side-settings" onclick="toggleMenuGLV(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
+      <div class="glv-side-bottom-row">
+        <button type="button" class="desktop-music-btn" id="glv-music-btn-desktop" data-xd-music-toggle="1" onclick="xdBamNutNhac(event)" title="Bật/tắt nhạc nền theo mùa" aria-label="Bật/tắt nhạc nền"><i class="fas fa-music"></i></button>
+        <button class="desktop-settings-btn tw-side-settings-btn glv-side-settings" onclick="toggleMenuGLV(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
+      </div>
     </div>
 
     <!-- ===== THANH TRÊN (ĐIỆN THOẠI): ảnh + tên + lớp, giống Huynh Trưởng ===== -->
@@ -2566,11 +2627,13 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         </div>
       </div>
       <div class="head-actions">
+        <button type="button" class="head-music-btn" id="xd-music-btn-glv" data-xd-music-toggle="1" onclick="xdBamNutNhac(event)" title="Bật/tắt nhạc nền theo mùa" aria-label="Bật/tắt nhạc nền"><i class="fas fa-music"></i></button>
         <div class="head-gear-btn" onclick="toggleMenuGLV(event)">
           <i class="fas fa-cog"></i>
           <div id="glvSettingsDropdown" class="settings-menu">
             <div onclick="reloadApp()"><i class="fas fa-sync-alt"></i> Làm mới App</div>
             <div onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Giao diện Tối</div>
+            <div id="glv-menu-nhac-nen" data-xd-music-toggle="1" onclick="xdBamNutNhac(event, true)"><i class="fas fa-music"></i> <span id="glv-menu-nhac-nen-label">Nhạc nền theo mùa</span></div>
             <div onclick="window.hienGioiThieuPhienBan && window.hienGioiThieuPhienBan(true)"><i class="fas fa-rocket"></i> Bản cập nhật</div>
             <div onclick="window.XDThongBao && XDThongBao.moLichSu()"><i class="fas fa-bullhorn"></i> Thông báo chung</div>
             <div onclick="logoutGLV()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</div>
@@ -2793,6 +2856,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           <div class="xd-net" id="xd-net-desktop" data-level="0" title="Đang kiểm tra mạng…">
             <i class="fas fa-wifi xd-net-icon"></i><span class="xd-net-bars"><i></i><i></i><i></i></span>
           </div>
+          <button type="button" class="desktop-music-btn" id="xd-music-btn-desktop" data-xd-music-toggle="1" onclick="xdBamNutNhac(event)" title="Bật/tắt nhạc nền theo mùa" aria-label="Bật/tắt nhạc nền"><i class="fas fa-music"></i></button>
           <button class="desktop-settings-btn tw-side-settings-btn" onclick="toggleMenu(event)"><i class="fas fa-cog"></i> CÀI ĐẶT</button>
         </div>
       </div>
@@ -2847,12 +2911,14 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         <div class="xd-net" id="xd-net-mobile" data-level="0" title="Đang kiểm tra mạng…">
           <i class="fas fa-wifi xd-net-icon"></i><span class="xd-net-bars"><i></i><i></i><i></i></span>
         </div>
+        <button type="button" class="head-music-btn" id="xd-music-btn-mobile" data-xd-music-toggle="1" onclick="xdBamNutNhac(event)" title="Bật/tắt nhạc nền theo mùa" aria-label="Bật/tắt nhạc nền"><i class="fas fa-music"></i></button>
         <div class="head-gear-btn" onclick="toggleMenu(event)">
           <i class="fas fa-cog"></i>
           <div id="settingsDropdown" class="settings-menu">
           <div onclick="reloadApp()"><i class="fas fa-sync-alt"></i> Làm mới App</div>
           <div onclick="openPasswordModal()"><i class="fas fa-key"></i> Đổi mật khẩu</div>
           <div onclick="toggleDarkMode()"><i id="menu-dark-icon" class="fas fa-moon"></i> <span id="menu-dark-label">Giao diện Tối</span></div>
+          <div id="menu-nhac-nen" data-xd-music-toggle="1" onclick="xdBamNutNhac(event, true)"><i class="fas fa-music"></i> <span id="menu-nhac-nen-label">Nhạc nền theo mùa</span></div>
           <div id="menu-ca-nhan-hoa" onclick="moCaNhanHoa()"><i class="fas fa-sliders"></i> Cá nhân hoá giao diện</div>
           <div onclick="showPage('bau-cu-page', null); bauCuKhoiTao();"><i class="fas fa-vote-yea"></i> Bầu cử</div>
           <div onclick="window.hienGioiThieuPhienBan && window.hienGioiThieuPhienBan(true)"><i class="fas fa-rocket"></i> Bản cập nhật</div>
@@ -4597,6 +4663,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       // Nhớ trạng thái để lần mở sau biết có nên "vào ngay" hay phải chờ màn chặn.
       try { localStorage.setItem("xd_baotri_v1", dangBaoTri ? "1" : "0"); } catch (e) {}
       if (!dangBaoTri) { confirmEntry(); return; }
+      if (window.xdTamDungViBaoTri) window.xdTamDungViBaoTri(true);
       document.getElementById("system-notice-text").innerText =
         (cfg && cfg.thongBaoBaoTri) || "Hệ thống ngưng hoạt động.";
       document.getElementById("system-notice-bypass-btn").style.display =
@@ -4781,6 +4848,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           document.getElementById("login-screen").style.display = "none";
           document.getElementById("glv-app").style.display = "block";
           if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
+          if (window.xdBatDauNhacNen) window.xdBatDauNhacNen();
           document.getElementById("user").value = "";
           document.getElementById("pass").value = "";
           document.getElementById("error").innerText = "";
@@ -4813,6 +4881,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         loginBox.classList.add('shake');
         return;
       }
+      if (window.xdMoKhoaAudioKhiBam) window.xdMoKhoaAudioKhiBam();
       document.getElementById("error").innerText = "Đang xác thực...";
 
       google.script.run.withSuccessHandler(function(res) {
@@ -4850,6 +4919,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         loginBox.classList.add('shake');
         return;
       }
+      if (window.xdMoKhoaAudioKhiBam) window.xdMoKhoaAudioKhiBam();
       document.getElementById("error").innerText = "Đang xác thực...";
 
       google.script.run.withSuccessHandler(function (res) {
@@ -4872,6 +4942,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     }
 
     function logoutGLV() {
+      if (window.xdDungNhacNen) window.xdDungNhacNen();
       xoaPhienLuu();
       document.getElementById("glvSettingsDropdown").style.display = "none";
       glvDsachLopDaTai = false;
@@ -5726,6 +5797,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       var el = document.getElementById("main-app");
       if (el) el.style.display = "block";
       if (window.xdDongBoChieuCaoHeader) window.xdDongBoChieuCaoHeader();
+      if (window.xdBatDauNhacNen) window.xdBatDauNhacNen();
       if (daHienAppShell) return;
       daHienAppShell = true;
       setTimeout(function() {
@@ -5737,6 +5809,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     var daChayConfirmEntry = false;
     function confirmEntry() {
       document.getElementById("system-notice-modal").style.display = "none";
+      if (window.xdTamDungViBaoTri) window.xdTamDungViBaoTri(false);
       hienAppShell();
       if (daChayConfirmEntry) return;
       daChayConfirmEntry = true;
@@ -7371,6 +7444,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     }
     
     function logout() { 
+      if (window.xdDungNhacNen) window.xdDungNhacNen();
       xoaPhienLuu();
       // Huỷ token phiên trên server để không ai dùng lại được nữa.
       if (currentUserToken) {
@@ -7985,6 +8059,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
     }
 
     function _ktBatDauGhiHinh(stream) {
+      if (window.xdTamDungViMic) window.xdTamDungViMic(true);
       var coAudio = !!(stream.getAudioTracks && stream.getAudioTracks().length);
       var mime = _ktChonMimeGhiHinh(coAudio);
       var tuyChon = { videoBitsPerSecond: 250000, audioBitsPerSecond: 32000 };
@@ -8052,6 +8127,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
       var box = document.getElementById('ktGhiHinhBox');
       if (box) box.style.display = 'none';
       KT_VIDEO_BAT_DAU_LUC = 0;
+      if (window.xdTamDungViMic) window.xdTamDungViMic(false);
     }
 
     function _ktDonDepGhiHinh(xoaBlob) {
@@ -17790,6 +17866,7 @@ document.addEventListener('visibilitychange', function () {
     daLoiMang = false;
   }
   function hetHan(msg) {
+    if (window.xdDungNhacNen) window.xdDungNhacNen();
     daVaoAppTuCache = false;
     xoaPhienLuu(); xong();
     // Đang vào ngay từ bộ đệm: trả màn hình về đăng nhập.
@@ -17839,6 +17916,310 @@ document.addEventListener('visibilitychange', function () {
 
   function chay() { thu(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chay); else chay();
+})();
+</script>
+<script id="xd-seasonal-music">
+// ===== NHẠC NỀN THEO MÙA PHỤNG VỤ & TẾT NGUYÊN ĐÁN =====
+// Quy tắc chọn bài:
+//  1. Nhạc Tết (audio/NHAC_TET.mp3): CHỈ phát từ trước Mùng 1 Tết 15 ngày (diff >= -15)
+//     đến hết sau Mùng 1 Tết 7 ngày (diff <= 7, tức hết Mùng 8 Tết).
+//  2. Theo Lịch Phụng Vụ (XD.Domain.LichPhungVu):
+//     - Mùa Vọng       -> audio/MUA_VONG.mp3
+//     - Mùa Giáng Sinh -> audio/MUA_GIANG_SINH.mp3
+//     - Mùa Chay / Tuần Thánh (kể cả Thứ Bảy Tuần Thánh) -> audio/MUA_CHAY.mp3
+//     - Mùa Phục Sinh  -> audio/MUA_PHUC_SINH.mp3
+//  3. Mọi khoảng còn lại không có nhạc riêng -> audio/MUA_HE.mp3 (Nhạc Mùa Hè / Thường Niên).
+(function () {
+  "use strict";
+
+  var KEY_OFF = "xd_nhac_nen_off";
+  var TARGET_VOL = 0.5;
+  var XD_MUNG_1_TET = {
+    2024:[2,10], 2025:[1,29], 2026:[2,17], 2027:[2,6],  2028:[1,26], 2029:[2,13], 2030:[2,3],
+    2031:[1,23], 2032:[2,11], 2033:[1,31], 2034:[2,19], 2035:[2,8],  2036:[1,28], 2037:[2,15],
+    2038:[2,4],  2039:[1,24], 2040:[2,12], 2041:[2,1],  2042:[1,22], 2043:[2,10], 2044:[1,30],
+    2045:[2,17], 2046:[2,6],  2047:[1,26], 2048:[2,14], 2049:[2,2],  2050:[1,23]
+  };
+
+  function chonNhacTheoMua(now) {
+    var dt = (now instanceof Date && !isNaN(now.getTime())) ? now : new Date();
+    var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 12, 0, 0);
+
+    // 1. Ưu tiên Nhạc Tết: trước Mùng 1 Tết 15 ngày đến sau Mùng 1 Tết 7 ngày
+    var y0 = d.getFullYear();
+    for (var yi = y0 - 1; yi <= y0 + 1; yi++) {
+      var tet = XD_MUNG_1_TET[yi];
+      if (!tet) continue;
+      var m1 = new Date(yi, tet[0] - 1, tet[1], 12, 0, 0);
+      var diff = Math.round((d.getTime() - m1.getTime()) / 86400000);
+      if (diff >= -15 && diff <= 7) {
+        return { ma: "tet", ten: "Nhạc Tết Nguyên Đán", tenNgan: "Tết Nguyên Đán", src: "audio/NHAC_TET.mp3" };
+      }
+    }
+
+    // 2. Theo Lịch Phụng Vụ Công Giáo
+    try {
+      var DK = window.XD && XD.Domain && XD.Domain.LichPhungVu;
+      if (DK && typeof DK.thongTinNgay === "function") {
+        var tt = DK.thongTinNgay(d);
+        var loai = (tt && tt.loai) || "";
+        var nam = d.getFullYear();
+        var ps = DK.phucSinh(nam);
+        var dauChay = DK.themNgay(ps, -46);
+        var bapGiuoc = DK.bapGiuoc(nam);
+
+        if (loai.indexOf("Vọng") >= 0) {
+          return { ma: "vong", ten: "Nhạc Mùa Vọng", tenNgan: "Mùa Vọng", src: "audio/MUA_VONG.mp3" };
+        }
+        if (loai.indexOf("Giáng Sinh") >= 0 || DK.sanh(d, bapGiuoc)) {
+          return { ma: "giangsinh", ten: "Nhạc Mùa Giáng Sinh", tenNgan: "Mùa Giáng Sinh", src: "audio/MUA_GIANG_SINH.mp3" };
+        }
+        if (loai.indexOf("Chay") >= 0 || loai.indexOf("Tuần Thánh") >= 0 || (d >= dauChay && d < ps)) {
+          return { ma: "chay", ten: "Nhạc Mùa Chay", tenNgan: "Mùa Chay", src: "audio/MUA_CHAY.mp3" };
+        }
+        if (loai.indexOf("Phục Sinh") >= 0) {
+          return { ma: "phucsinh", ten: "Nhạc Mùa Phục Sinh", tenNgan: "Mùa Phục Sinh", src: "audio/MUA_PHUC_SINH.mp3" };
+        }
+      }
+    } catch (e) {}
+
+    // 3. Mặc định cho các khoảng không có nhạc riêng
+    return { ma: "he", ten: "Nhạc Mùa Hè", tenNgan: "Mùa Hè / Thường Niên", src: "audio/MUA_HE.mp3" };
+  }
+
+  window.xdChonNhacTheoMua = chonNhacTheoMua;
+
+  var audio = null;
+  var trackHienTai = null;
+  var dangOTrongApp = false;
+  var tamDungViMic = false;
+  var tamDungViBaoTri = false;
+  var dangChoChamDau = false;
+  var fadeTimer = null;
+
+  function isOff() {
+    try { return localStorage.getItem(KEY_OFF) === "1"; } catch (e) { return false; }
+  }
+  function setOff(v) {
+    try {
+      if (v) localStorage.setItem(KEY_OFF, "1");
+      else localStorage.removeItem(KEY_OFF);
+    } catch (e) {}
+  }
+
+  function huyFade() {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+  }
+
+  function damBaoAudio() {
+    var info = chonNhacTheoMua(new Date());
+    if (!audio) {
+      audio = new Audio();
+      audio.preload = "none";
+      audio.loop = true;
+      try { audio.setAttribute("playsinline", ""); } catch (e) {}
+      audio.addEventListener("play", capNhatUi);
+      audio.addEventListener("pause", capNhatUi);
+    }
+    if (!trackHienTai || trackHienTai.src !== info.src) {
+      trackHienTai = info;
+      audio.src = info.src;
+    }
+    return audio;
+  }
+
+  function batDauFadeIn() {
+    huyFade();
+    if (!audio) return;
+    var v = Math.max(0.04, Math.min(audio.volume || 0, TARGET_VOL));
+    audio.volume = v;
+    var step = (TARGET_VOL - v) / 12;
+    if (step <= 0.002) { audio.volume = TARGET_VOL; return; }
+    fadeTimer = setInterval(function () {
+      if (!audio || audio.paused || isOff()) { huyFade(); return; }
+      v = Math.min(TARGET_VOL, v + step);
+      audio.volume = v;
+      if (v >= TARGET_VOL - 0.005) {
+        audio.volume = TARGET_VOL;
+        huyFade();
+      }
+    }, 80);
+  }
+
+  function capNhatUi() {
+    var info = trackHienTai || chonNhacTheoMua(new Date());
+    var tat = isOff();
+    var dangPhat = !!(audio && !audio.paused && !tat && dangOTrongApp);
+    var btnIds = ["xd-music-btn-mobile", "xd-music-btn-glv", "xd-music-btn-desktop", "glv-music-btn-desktop"];
+    for (var i = 0; i < btnIds.length; i++) {
+      var b = document.getElementById(btnIds[i]);
+      if (!b) continue;
+      b.classList.toggle("is-muted", tat);
+      b.classList.toggle("is-playing", dangPhat);
+      var tip = tat ? ("Nhạc nền đang tắt — bấm để phát " + info.ten) : ("Đang bật " + info.ten + " — bấm để tắt");
+      b.setAttribute("title", tip);
+      b.setAttribute("aria-label", tip);
+    }
+    var lb1 = document.getElementById("menu-nhac-nen-label");
+    var lb2 = document.getElementById("glv-menu-nhac-nen-label");
+    var txt = (tat ? "Bật nhạc nền (" : "Tắt nhạc nền (") + info.tenNgan + ")";
+    if (lb1) lb1.textContent = txt;
+    if (lb2) lb2.textContent = txt;
+  }
+
+  var GESTURE_EVENTS = ["pointerdown", "touchstart", "keydown", "click"];
+  function khiChamDauTien(e) {
+    if (e && e.target && e.target.closest && e.target.closest("[data-xd-music-toggle]")) {
+      goBoChamDau();
+      return;
+    }
+    goBoChamDau();
+    if (dangOTrongApp && !isOff() && !tamDungViMic && !tamDungViBaoTri) {
+      phatNgay();
+    }
+  }
+  function dangKyChamDau() {
+    if (dangChoChamDau) return;
+    dangChoChamDau = true;
+    for (var i = 0; i < GESTURE_EVENTS.length; i++) {
+      document.addEventListener(GESTURE_EVENTS[i], khiChamDauTien, true);
+    }
+  }
+  function goBoChamDau() {
+    if (!dangChoChamDau) return;
+    dangChoChamDau = false;
+    for (var i = 0; i < GESTURE_EVENTS.length; i++) {
+      document.removeEventListener(GESTURE_EVENTS[i], khiChamDauTien, true);
+    }
+  }
+
+  function phatNgay() {
+    if (!dangOTrongApp || isOff() || tamDungViMic || tamDungViBaoTri || document.hidden) {
+      capNhatUi();
+      return;
+    }
+    var a = damBaoAudio();
+    if (!a.paused) {
+      if (a.volume < TARGET_VOL && !fadeTimer) batDauFadeIn();
+      capNhatUi();
+      return;
+    }
+    a.volume = 0.04;
+    var p = a.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        goBoChamDau();
+        if (!dangOTrongApp || isOff() || tamDungViMic || tamDungViBaoTri) {
+          huyFade();
+          try { a.pause(); } catch (e) {}
+        } else {
+          batDauFadeIn();
+        }
+        capNhatUi();
+      }).catch(function () {
+        // iOS Safari / Chrome chặn autoplay khi khôi phục phiên lạnh -> tự phát ở cú chạm đầu tiên
+        dangKyChamDau();
+        capNhatUi();
+      });
+    } else {
+      batDauFadeIn();
+      capNhatUi();
+    }
+  }
+
+  function dungTam() {
+    huyFade();
+    if (audio && !audio.paused) {
+      try { audio.pause(); } catch (e) {}
+    }
+    capNhatUi();
+  }
+
+  // Mở khoá phần tử Audio ngay lúc bấm nút "Đăng nhập" trên iPhone/iOS Safari
+  window.xdMoKhoaAudioKhiBam = function () {
+    if (isOff()) return;
+    try {
+      var a = damBaoAudio();
+      if (!a.paused && dangOTrongApp) return;
+      huyFade();
+      a.volume = 0;
+      var p = a.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          if (!dangOTrongApp || isOff() || tamDungViMic || tamDungViBaoTri) {
+            try { a.pause(); a.currentTime = 0; } catch (e) {}
+          } else {
+            batDauFadeIn();
+          }
+          capNhatUi();
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  };
+
+  window.xdBatDauNhacNen = function () {
+    dangOTrongApp = true;
+    capNhatUi();
+    phatNgay();
+  };
+
+  window.xdDungNhacNen = function () {
+    dangOTrongApp = false;
+    tamDungViMic = false;
+    tamDungViBaoTri = false;
+    goBoChamDau();
+    huyFade();
+    if (audio) {
+      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+    }
+    capNhatUi();
+  };
+
+  window.xdTamDungViMic = function (bat) {
+    tamDungViMic = !!bat;
+    if (tamDungViMic) dungTam();
+    else if (dangOTrongApp && !isOff() && !tamDungViBaoTri) phatNgay();
+  };
+
+  window.xdTamDungViBaoTri = function (bat) {
+    tamDungViBaoTri = !!bat;
+    if (tamDungViBaoTri) dungTam();
+    else if (dangOTrongApp && !isOff() && !tamDungViMic) phatNgay();
+  };
+
+  window.xdBamNutNhac = function (ev, tuMenu) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    goBoChamDau();
+    var sapTat = !isOff();
+    setOff(sapTat);
+    var info = chonNhacTheoMua(new Date());
+    if (sapTat) {
+      dungTam();
+      try { if (typeof showToast === "function") showToast("Đã tắt nhạc nền", "info"); } catch (e) {}
+    } else {
+      dangOTrongApp = true;
+      phatNgay();
+      try { if (typeof showToast === "function") showToast("Đang phát: " + info.ten, "info"); } catch (e) {}
+    }
+    if (tuMenu) {
+      var m1 = document.getElementById("settingsDropdown");
+      var m2 = document.getElementById("glvSettingsDropdown");
+      if (m1) m1.style.display = "none";
+      if (m2) m2.style.display = "none";
+    }
+    capNhatUi();
+  };
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      dungTam();
+    } else if (dangOTrongApp && !isOff() && !tamDungViMic && !tamDungViBaoTri) {
+      phatNgay();
+    }
+  });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", capNhatUi);
+  else capNhatUi();
 })();
 </script>
 <script id="xd-capnhat">
