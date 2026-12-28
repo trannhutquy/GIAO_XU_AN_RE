@@ -1,6 +1,6 @@
 // Service worker: mở app TỨC THÌ từ bộ nhớ máy, tải bản mới ở nền, báo khi có bản mới,
 // và nhận THÔNG BÁO ĐẨY (Firebase Cloud Messaging) kể cả khi app đang đóng.
-var VERSION = "v102";
+var VERSION = "v103";
 var SHELL = "shell-" + VERSION;
 var STATIC = "static-" + VERSION;
 // P5.3: bỏ 3 ảnh banner (~300 KB) khỏi danh sách cài sẵn — chúng nằm dưới màn
@@ -8,7 +8,7 @@ var STATIC = "static-" + VERSION;
 // Nhờ vậy mỗi lần ra bản mới, bước cài SW nhẹ và nhanh hơn.
 var SHELL_FILES = ["./", "index.html", "tailwind.css", "config.js", "pv-domain.js", "gas-shim.js", "push-config.js", "push.js", "ux-boost.js", "ux-boost.css", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/hill-v2.png", "icons/hill-community.png",
-  "vendor/jsqr.js", "vendor/qrcode-generator.js"];
+  "vendor/jsqr.js", "vendor/qrcode-generator.js", "wiki-data.js", "wiki-chat.js"];
 var CDN_HOSTS = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];
 var daBao = false;
 

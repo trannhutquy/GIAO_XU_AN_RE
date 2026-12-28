@@ -21,3 +21,7 @@
   Cache-Control: no-cache
 /tailwind.css
   Cache-Control: no-cache
+/wiki-data.js
+  Cache-Control: no-cache
+/wiki-chat.js
+  Cache-Control: no-cache
