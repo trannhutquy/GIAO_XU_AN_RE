@@ -702,8 +702,41 @@
        khối này tự động không hiện, không cần thêm media query riêng.
        ========================================== */
     /* .func-grid / .func-item / .func-icon / .func-item p → tailwind.input.css. */
+    /* Đồng bộ toàn bộ nút chức năng trên mobile về chung 1 tông màu chủ đạo Xứ Đoàn */
+    .func-item .func-icon {
+      position: relative;
+      background: linear-gradient(145deg, #fff5f5 0%, #fde8e8 100%);
+      color: #c62828;
+      border: 1px solid rgba(211, 47, 47, 0.16);
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.10);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .func-item:hover .func-icon {
+      background: #d32f2f;
+      color: #ffffff;
+      border-color: #d32f2f;
+      box-shadow: 0 8px 18px rgba(211, 47, 47, 0.28);
+    }
+    .func-item:active .func-icon {
+      background: #b71c1c;
+      color: #ffffff;
+      border-color: #b71c1c;
+    }
+    .func-item:nth-child(13) { animation-delay: 0.38s; }
     body.dark-mode .func-item p { color: #e4e6eb; }
-    body.dark-mode .func-item .func-icon { box-shadow: 0 4px 12px rgba(0,0,0,0.35); filter: brightness(0.92); }
+    body.dark-mode .func-item .func-icon {
+      background: rgba(211, 47, 47, 0.18);
+      color: #ff8a80;
+      border-color: rgba(255, 138, 128, 0.26);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      filter: none;
+    }
+    body.dark-mode .func-item:hover .func-icon,
+    body.dark-mode .func-item:active .func-icon {
+      background: #d32f2f;
+      color: #ffffff;
+      border-color: #d32f2f;
+    }
 
     /* NÂNG CẤP UX: lưới Chức năng hiện ra lần lượt (stagger) thay vì bật hết
        cùng lúc, giúp Trang chủ có cảm giác mượt/có chủ đích hơn. Thuần CSS,
@@ -2904,16 +2937,16 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           <div class="glv-quick-title">Chức năng</div>
           <div class="func-grid">
             <div class="func-item" onclick="glvChuyenTab('dsachlop')">
-              <span class="func-icon" style="background:#e3f2fd; color:#1e88e5;"><i class="fas fa-child"></i></span><p>Thiếu nhi</p>
+              <span class="func-icon"><i class="fas fa-child"></i></span><p>Thiếu nhi</p>
             </div>
             <div class="func-item" onclick="glvChuyenTab('diemdanh')">
-              <span class="func-icon" style="background:#e8f5e9; color:#43a047;"><i class="fas fa-qrcode"></i></span><p>Điểm danh</p>
+              <span class="func-icon"><i class="fas fa-qrcode"></i></span><p>Điểm danh</p>
             </div>
             <div class="func-item" onclick="glvChuyenTab('tiendo')">
-              <span class="func-icon" style="background:#fff3e0; color:#fb8c00;"><i class="fas fa-book-open"></i></span><p>Tiến độ</p>
+              <span class="func-icon"><i class="fas fa-book-open"></i></span><p>Tiến độ</p>
             </div>
             <div class="func-item" onclick="toggleDarkMode()">
-              <span class="func-icon" style="background:#ede7f6; color:#7e57c2;"><i class="fas fa-moon"></i></span><p>Giao diện tối</p>
+              <span class="func-icon"><i class="fas fa-moon"></i></span><p>Giao diện tối</p>
             </div>
           </div>
         </div>
@@ -3184,7 +3217,7 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
           <div id="menu-lichsu-tn" class="settings-item-chuyen-sidebar" onclick="openLichSuChinhSuaTN()" style="display:none;"><i class="fas fa-history"></i> Lịch sử chỉnh sửa TN</div>
           <div id="menu-admin-panel" class="settings-item-chuyen-sidebar" onclick="openAdminPanel()" style="display:none;"><i class="fas fa-server"></i> Quản Trị</div>
           <div id="menu-diem-danh" class="settings-item-chuyen-sidebar" onclick="openDiemDanhBuoi()" style="display:none;"><i class="fas fa-qrcode"></i> Điểm danh buổi</div>
-          <div class="settings-item-chuyen-sidebar" onclick="openKhanCap()"><i class="fas fa-triangle-exclamation"></i> Điểm danh khẩn cấp</div>
+          <div class="settings-item-chuyen-sidebar settings-item-o-func-grid" onclick="openKhanCap()"><i class="fas fa-triangle-exclamation"></i> Điểm danh khẩn cấp</div>
           <div id="menu-bao-tri" class="settings-item-chuyen-sidebar" onclick="openBaoTriModal()" style="display:none;"><i class="fas fa-triangle-exclamation"></i> Bảo trì ứng dụng</div>
           </div>
         </div>
@@ -3246,57 +3279,61 @@ body.dark-mode .glv-ls-item { border-bottom-color: #33353c; }
         </div>
         <div class="func-grid">
           <div class="func-item" onclick="showPage('work-page', null)">
-            <span class="func-icon" style="background:#e3f2fd; color:#1e88e5;"><i class="fas fa-calendar-check"></i></span>
+            <span class="func-icon"><i class="fas fa-calendar-check"></i></span>
             <p>Lịch trực</p>
           </div>
           <div class="func-item" onclick="showPage('cttt', null)">
-            <span class="func-icon" style="background:#e8f5e9; color:#43a047;"><i class="fas fa-book"></i></span>
+            <span class="func-icon"><i class="fas fa-book"></i></span>
             <p>CTTT</p>
           </div>
           <div class="func-item" onclick="showPage('report', null)">
-            <span class="func-icon" style="background:#fff3e0; color:#fb8c00;"><i class="fas fa-chart-bar"></i></span>
+            <span class="func-icon"><i class="fas fa-chart-bar"></i></span>
             <p>Báo cáo</p>
           </div>
           <div class="func-item" onclick="showPage('quy-page', null); quyKhoiTao();">
-            <span class="func-icon" style="background:#ffebee; color:#d32f2f;"><i class="fas fa-coins"></i></span>
+            <span class="func-icon"><i class="fas fa-coins"></i></span>
             <p>Thu quỹ</p>
           </div>
           <div class="func-item" onclick="openThiDua()">
-            <span class="func-icon" style="background:#fffde7; color:#f9a825;"><i class="fas fa-trophy"></i></span>
+            <span class="func-icon"><i class="fas fa-trophy"></i></span>
             <p>Thi đua</p>
           </div>
           <div class="func-item" onclick="openKiemTra()">
-            <span class="func-icon" style="background:#e1f5fe; color:#0277bd;"><i class="fas fa-file-signature"></i></span>
+            <span class="func-icon"><i class="fas fa-file-signature"></i></span>
             <p>Kiểm tra</p>
           </div>
           <!-- Nút duyệt phép, mặc định ẩn - GIỮ NGUYÊN id="nav-approval" / "approval-badge-nav" vì
                JS ở nơi khác đang bật/tắt hiển thị mục này bằng đúng 2 id này (chỉ chuyển vị trí,
                không đổi logic). -->
           <div class="func-item" id="nav-approval" onclick="showPage('approval-page', null)" style="display:none;">
-            <span class="func-icon" style="background:#e8f5e9; color:#27ae60; position:relative;">
+            <span class="func-icon">
               <i class="fas fa-clipboard-check"></i>
               <span id="approval-badge-nav" class="approval-unread-dot" style="display:none; top:-2px; right:-2px;"></span>
             </span>
             <p>Duyệt</p>
           </div>
           <div class="func-item" onclick="openSoBoHT()">
-            <span class="func-icon" style="background:#eceff1; color:#455a64;"><i class="fas fa-address-card"></i></span>
+            <span class="func-icon"><i class="fas fa-address-card"></i></span>
             <p>Sổ Bộ HT</p>
           </div>
           <div class="func-item" onclick="openVanBanBieuMau()">
-            <span class="func-icon" style="background:#e0f2f1; color:#00897b;"><i class="fas fa-file-alt"></i></span>
+            <span class="func-icon"><i class="fas fa-file-alt"></i></span>
             <p>Văn Bản, Biểu Mẫu</p>
           </div>
           <div class="func-item" onclick="gopyMoModal()">
-            <span class="func-icon" style="background:#fce4ec; color:#c2185b;"><i class="fas fa-bug"></i></span>
+            <span class="func-icon"><i class="fas fa-bug"></i></span>
             <p>Góp ý, Báo lỗi</p>
           </div>
           <div class="func-item" onclick="showPage('bau-cu-page', null); bauCuKhoiTao();">
-            <span class="func-icon" style="background:#fdecea; color:#b71c1c;"><i class="fas fa-vote-yea"></i></span>
+            <span class="func-icon"><i class="fas fa-vote-yea"></i></span>
             <p>Bầu cử</p>
           </div>
+          <div class="func-item" onclick="openKhanCap()">
+            <span class="func-icon"><i class="fas fa-triangle-exclamation"></i></span>
+            <p>Điểm danh khẩn cấp</p>
+          </div>
           <div class="func-item" onclick="toggleMenu(event)">
-            <span class="func-icon" style="background:#f3e5f5; color:#8e24aa;"><i class="fas fa-grip-vertical"></i></span>
+            <span class="func-icon"><i class="fas fa-grip-vertical"></i></span>
             <p>Tất cả</p>
           </div>
         </div>
