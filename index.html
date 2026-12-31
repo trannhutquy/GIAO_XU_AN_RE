@@ -606,6 +606,7 @@
     }
     .btn-action:active { transform: scale(0.95) translateY(0); box-shadow: 0 3px 8px rgba(211, 47, 47, 0.2); }
     .btn-action:disabled { background: #95a5a6; cursor: not-allowed; transform: none; filter: none; box-shadow: none; }
+    #buoi-nut-mo:disabled, #buoi-nut-dong:disabled { opacity: 0.45 !important; cursor: not-allowed !important; filter: grayscale(40%); }
 
     /* BỐ CỤC APP CHÍNH & HIỆU ỨNG KÍNH MỜ */
     #main-app { display: none; animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -17810,7 +17811,9 @@ function buoiApDung(res) {
     buoiState.maSo = '';
     var hopQR = buoiEl('buoi-qr-anh'); if (hopQR) hopQR.innerHTML = '';
     var matxt2 = buoiEl('buoi-maso-text'); if (matxt2) matxt2.innerText = '------';
-    buoiBaoLoi(buoiState.mo ? 'Chưa có phiên — bấm "Mở phiên điểm danh".' : '');
+    buoiBaoLoi(buoiState.mo
+      ? 'Chưa có phiên — bấm "Mở phiên điểm danh".'
+      : 'Ngoài khung giờ điểm danh (' + buoiState.khungGio + ') — nút mở phiên tạm khóa.');
   }
 }
 
@@ -17879,7 +17882,7 @@ function buoiDongUI() {
     .buoiDongPhien(currentUserToken);
 }
 
-function buoiGui(maSo, kieu, xong) {
+function buoiGui(maSo, kieu, xong, phienIdQuet) {
   if (buoiState.dangGui) return;
   if (!buoiState.viTri) {
     buoiLayViTri();
@@ -17912,7 +17915,7 @@ function buoiGui(maSo, kieu, xong) {
       showToast('Lỗi kết nối: ' + err, 'error');
       if (xong) xong(false);
     })
-    .buoiDiemDanh(currentUserToken, maSo, kieu === 'qr' ? 'qr' : 'tay', buoiState.viTri.lat, buoiState.viTri.lng, buoiState.phienId);
+    .buoiDiemDanh(currentUserToken, maSo, kieu === 'qr' ? 'qr' : 'tay', buoiState.viTri.lat, buoiState.viTri.lng, phienIdQuet || buoiState.phienId);
 }
 
 function buoiNhapTay() {
@@ -18027,7 +18030,7 @@ function buoiNhanMa(noiDung) {
     q2.dangXuLy = false;
     q2.choDen = Date.now() + 3500;
     if (q2.dangMo) buoiDatTrangThaiQuet('Mã vừa quét không dùng được — quét mã mới nhất trên màn hình Trưởng…');
-  });
+  }, ma.phienId);
 }
 
 document.addEventListener('visibilitychange', function () {

@@ -37,6 +37,7 @@
     glvLayHoSoTN: 1, glvLayLichSuDiemDanh: 1, glvLayTienDo: 1,
     htLayDanhSachYeuCauThayDoi: 1,
     khanCapAdminLayMaHienTai: 1,
+    buoiMoTrang: 1,
     kiemTraDanhSachChoHT: 1, kiemTraLayDeDeLam: 1, kiemTraLichSuCuaToi: 1,
     layDanhSachThieuNhiLopGLV: 1, layDiemDanhHomNayGLV: 1, layThongBaoChung: 1,
     layThongTinCaNhanCSDLHT: 1, layTrangThaiBaoTri: 1,
